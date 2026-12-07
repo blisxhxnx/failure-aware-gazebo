@@ -1,0 +1,25 @@
+# Action definition for 3D Graph Path Planning
+geometry_msgs/Point start_point
+geometry_msgs/Point target_point
+string[] avoid_obstacle_ids
+# --- appended (v1.1) ---
+string algorithm          # "astar" | "lpastar" (default lpastar)
+bool compare_with_astar   # also run fresh A* on the same graph and report its cost/time
+---
+geometry_msgs/PoseArray waypoints
+float64 path_cost
+uint32 nodes_expanded
+float64 planning_duration_ms
+bool success
+string message
+# --- appended (v1.1) ---
+string algorithm_used
+bool reused_previous_search
+float64 path_length
+uint32 vertices_updated
+float64 astar_duration_ms
+uint32 astar_nodes_expanded
+float64 astar_path_cost
+---
+uint32 current_nodes_expanded
+float64 current_f_score

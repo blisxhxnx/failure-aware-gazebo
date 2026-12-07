@@ -1,0 +1,221 @@
+diff --git a/mecharm/mecharm/setup.cfg b/mecharm/mecharm/setup.cfg
+index 633b43d..c9221f3 100644
+--- a/mecharm/mecharm/setup.cfg
++++ b/mecharm/mecharm/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mecharm
++script_dir=$base/lib/mecharm
+ 
+ [install]
+-install-scripts=$base/lib/mecharm
++install_scripts=$base/lib/mecharm
+diff --git a/mecharm/mecharm_pi/setup.cfg b/mecharm/mecharm_pi/setup.cfg
+index 3a3bc39..410758e 100644
+--- a/mecharm/mecharm_pi/setup.cfg
++++ b/mecharm/mecharm_pi/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mecharm_pi
++script_dir=$base/lib/mecharm_pi
+ 
+ [install]
+-install-scripts=$base/lib/mecharm_pi
++install_scripts=$base/lib/mecharm_pi
+diff --git a/mycobot_280/mycobot_280/setup.cfg b/mycobot_280/mycobot_280/setup.cfg
+index 0967ff0..85bd7e7 100644
+--- a/mycobot_280/mycobot_280/setup.cfg
++++ b/mycobot_280/mycobot_280/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280
++script_dir=$base/lib/mycobot_280
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280
++install_scripts=$base/lib/mycobot_280
+diff --git a/mycobot_280/mycobot_280_arduino/setup.cfg b/mycobot_280/mycobot_280_arduino/setup.cfg
+index 9f0f935..7e3d84a 100644
+--- a/mycobot_280/mycobot_280_arduino/setup.cfg
++++ b/mycobot_280/mycobot_280_arduino/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280_arduino
++script_dir=$base/lib/mycobot_280_arduino
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280_arduino
++install_scripts=$base/lib/mycobot_280_arduino
+diff --git a/mycobot_280/mycobot_280_rdkx5/setup.cfg b/mycobot_280/mycobot_280_rdkx5/setup.cfg
+index 6c7b795..f4b3600 100644
+--- a/mycobot_280/mycobot_280_rdkx5/setup.cfg
++++ b/mycobot_280/mycobot_280_rdkx5/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280_rdkx5
++script_dir=$base/lib/mycobot_280_rdkx5
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280_rdkx5
++install_scripts=$base/lib/mycobot_280_rdkx5
+diff --git a/mycobot_280/mycobot_280_riscv/setup.cfg b/mycobot_280/mycobot_280_riscv/setup.cfg
+index 3ed8111..4136bd1 100644
+--- a/mycobot_280/mycobot_280_riscv/setup.cfg
++++ b/mycobot_280/mycobot_280_riscv/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280_riscv
++script_dir=$base/lib/mycobot_280_riscv
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280_riscv
++install_scripts=$base/lib/mycobot_280_riscv
+diff --git a/mycobot_280/mycobot_280_x3pi/setup.cfg b/mycobot_280/mycobot_280_x3pi/setup.cfg
+index e700243..7dce470 100644
+--- a/mycobot_280/mycobot_280_x3pi/setup.cfg
++++ b/mycobot_280/mycobot_280_x3pi/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280_x3pi
++script_dir=$base/lib/mycobot_280_x3pi
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280_x3pi
++install_scripts=$base/lib/mycobot_280_x3pi
+diff --git a/mycobot_280/mycobot_280jn/setup.cfg b/mycobot_280/mycobot_280jn/setup.cfg
+index 0012bd4..4402133 100644
+--- a/mycobot_280/mycobot_280jn/setup.cfg
++++ b/mycobot_280/mycobot_280jn/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280jn
++script_dir=$base/lib/mycobot_280jn
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280jn
++install_scripts=$base/lib/mycobot_280jn
+diff --git a/mycobot_280/mycobot_280pi/setup.cfg b/mycobot_280/mycobot_280pi/setup.cfg
+index 1082c98..49ecf8b 100644
+--- a/mycobot_280/mycobot_280pi/setup.cfg
++++ b/mycobot_280/mycobot_280pi/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_280pi
++script_dir=$base/lib/mycobot_280pi
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_280pi
++install_scripts=$base/lib/mycobot_280pi
+diff --git a/mycobot_320/mycobot_320/setup.cfg b/mycobot_320/mycobot_320/setup.cfg
+index 7fd7817..ae2e301 100644
+--- a/mycobot_320/mycobot_320/setup.cfg
++++ b/mycobot_320/mycobot_320/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_320
++script_dir=$base/lib/mycobot_320
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_320
++install_scripts=$base/lib/mycobot_320
+diff --git a/mycobot_320/mycobot_320_riscv/setup.cfg b/mycobot_320/mycobot_320_riscv/setup.cfg
+index 5092071..698aca3 100644
+--- a/mycobot_320/mycobot_320_riscv/setup.cfg
++++ b/mycobot_320/mycobot_320_riscv/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_320_riscv
++script_dir=$base/lib/mycobot_320_riscv
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_320_riscv
++install_scripts=$base/lib/mycobot_320_riscv
+diff --git a/mycobot_320/mycobot_320pi/setup.cfg b/mycobot_320/mycobot_320pi/setup.cfg
+index d4a9051..652b64e 100644
+--- a/mycobot_320/mycobot_320pi/setup.cfg
++++ b/mycobot_320/mycobot_320pi/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_320pi
++script_dir=$base/lib/mycobot_320pi
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_320pi
++install_scripts=$base/lib/mycobot_320pi
+diff --git a/mycobot_pro/mycobot_600/setup.cfg b/mycobot_pro/mycobot_600/setup.cfg
+index 12f8e40..636de5a 100644
+--- a/mycobot_pro/mycobot_600/setup.cfg
++++ b/mycobot_pro/mycobot_600/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_600
++script_dir=$base/lib/mycobot_600
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_600
++install_scripts=$base/lib/mycobot_600
+diff --git a/mycobot_pro/mycobot_630/setup.cfg b/mycobot_pro/mycobot_630/setup.cfg
+index 1f635a5..6d2eeef 100644
+--- a/mycobot_pro/mycobot_630/setup.cfg
++++ b/mycobot_pro/mycobot_630/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_630
++script_dir=$base/lib/mycobot_630
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_630
++install_scripts=$base/lib/mycobot_630
+diff --git a/mycobot_pro/mycobot_pro_450/setup.cfg b/mycobot_pro/mycobot_pro_450/setup.cfg
+index d46806a..9f9c2c8 100644
+--- a/mycobot_pro/mycobot_pro_450/setup.cfg
++++ b/mycobot_pro/mycobot_pro_450/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mycobot_pro_450
++script_dir=$base/lib/mycobot_pro_450
+ 
+ [install]
+-install-scripts=$base/lib/mycobot_pro_450
++install_scripts=$base/lib/mycobot_pro_450
+diff --git a/mypalletizer_260/mypalletizer_260/setup.cfg b/mypalletizer_260/mypalletizer_260/setup.cfg
+index 15f62e7..908723e 100644
+--- a/mypalletizer_260/mypalletizer_260/setup.cfg
++++ b/mypalletizer_260/mypalletizer_260/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mypalletizer_260
++script_dir=$base/lib/mypalletizer_260
+ 
+ [install]
+-install-scripts=$base/lib/mypalletizer_260
++install_scripts=$base/lib/mypalletizer_260
+diff --git a/mypalletizer_260/mypalletizer_260_pi/setup.cfg b/mypalletizer_260/mypalletizer_260_pi/setup.cfg
+index 068e2a7..23aa18f 100644
+--- a/mypalletizer_260/mypalletizer_260_pi/setup.cfg
++++ b/mypalletizer_260/mypalletizer_260_pi/setup.cfg
+@@ -1,6 +1,6 @@
+ 
+ [develop]
+-script-dir=$base/lib/mypalletizer_260_pi
++script_dir=$base/lib/mypalletizer_260_pi
+ 
+ [install]
+-install-scripts=$base/lib/mypalletizer_260_pi
++install_scripts=$base/lib/mypalletizer_260_pi

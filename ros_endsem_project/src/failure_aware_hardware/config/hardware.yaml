@@ -1,0 +1,32 @@
+# Physical myCobot 280 Pi -- edit for your setup (see README "Hardware commissioning")
+hardware_adapter_node:
+  ros__parameters:
+    backend: serial            # serial (on the Pi) | socket (MyCobot280Socket from a PC) | mock
+    port: /dev/ttyAMA0         # 280 Pi internal UART
+    baud: 1000000
+    ip: 192.168.1.159          # socket backend only
+    tcp_port: 9000
+    speed_percent: 30          # pymycobot send_angles speed (start slow)
+    stream_rate_hz: 10.0
+    feedback_rate_hz: 10.0
+    watchdog_s: 1.0
+    start_tolerance: 0.10      # rad
+    vel_limit_factor: 1.2
+    goal_tolerance: 0.05       # rad
+    pump_mode: atom            # atom (ATOM pins 5/2, vendor ROS 2 driver) | gpio (Pi BCM 20/21; adapter on the Pi)
+    enforce_hw_limits: true    # datasheet joint ranges on top of the URDF
+    hw_limit_margin_deg: 2.0
+    joint_signs: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]     # only change after commissioning step 3 shows a mismatch
+    joint_offsets: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]   # rad
+
+# ---- failure monitors on the real robot (same keys as the simulation defaults) ----
+# Re-calibrate from nominal runs: ros2 topic echo /monitors/tracking_error  -> set thresholds ~2-3x the max seen.
+deviation_monitor_node:
+  ros__parameters:
+    joint_error_threshold: 0.15     # rad   (sim nominal max 0.030)
+    tcp_error_threshold: 0.020      # m     (sim nominal max 0.0057)
+    debounce_s: 0.1                 # s     (real servos: consider 0.3)
+    latency_compensation_s: 0.10    # s     (real servos lag more: consider 0.2-0.3)
+    timeout_factor: 1.5
+    timeout_margin_s: 4.0
+    joint_state_timeout_s: 1.0

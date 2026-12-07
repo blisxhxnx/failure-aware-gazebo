@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>failure_aware_planning</name>
+  <version>1.1.0</version>
+  <description>3-D task-space lattice graph, A* and goal-rooted LPA* route planning with incremental obstacle updates (GraphPlan action).</description>
+  <maintainer email="dev@example.com">failure_aware</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>failure_aware_interfaces</exec_depend>
+  <exec_depend>failure_aware_core</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

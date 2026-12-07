@@ -1,0 +1,11 @@
+# Trigger a simulated failure for repeatable testing (simulation only)
+uint8 TYPE_TRAJECTORY_DEVIATION=2   # push the arm: magnitude = force [N], obstacle_dimensions.x = duration [s]
+uint8 TYPE_DYNAMIC_OBSTACLE=3       # place the obstacle (target_object_id) at target_new_pose
+uint8 failure_type
+float64 magnitude
+string target_object_id
+geometry_msgs/Pose target_new_pose
+geometry_msgs/Vector3 obstacle_dimensions
+---
+bool success
+string message

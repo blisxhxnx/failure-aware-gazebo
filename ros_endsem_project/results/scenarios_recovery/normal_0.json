@@ -1,0 +1,227 @@
+{
+ "scenario": "normal",
+ "n": 1,
+ "run": 0,
+ "description": "detect, grasp and place the red cube with no injected failure",
+ "inject": null,
+ "pass": true,
+ "verdict": "success=True in_tray=True detected=True recovered=True unexpected_events=[]",
+ "task_success": true,
+ "message": "red_cube placed at [0.08, 0.2]",
+ "final_state": "COMPLETED",
+ "exec_time_s": 22.58,
+ "task_time_s": 21.88,
+ "inject_at_s": null,
+ "detection_latency_s": null,
+ "recovery_time_s": null,
+ "failures": 0,
+ "recoveries": 0,
+ "replans": 0,
+ "path_length_m": 0.654,
+ "event_types": "",
+ "actions": "",
+ "target_final_xyz": [
+  0.078,
+  0.2,
+  0.769
+ ],
+ "in_tray": true,
+ "failure_events": [],
+ "directives": [],
+ "reports": [],
+ "supervisor_log": [
+  {
+   "t": 10.928,
+   "log": "task_start",
+   "state": "IDLE",
+   "phase": "",
+   "task": "task-0001",
+   "target": "red_cube",
+   "place": [
+    0.08,
+    0.2
+   ]
+  },
+  {
+   "t": 10.948,
+   "log": "state",
+   "state": "PERCEIVING",
+   "phase": "",
+   "frm": "IDLE",
+   "to": "PERCEIVING",
+   "note": "task start"
+  },
+  {
+   "t": 11.428,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "frm": "PERCEIVING",
+   "to": "PLANNING",
+   "note": "plan pre-grasp above red_cube"
+  },
+  {
+   "t": 11.468,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.1376,
+   "length": 0.1197,
+   "expanded": 25,
+   "ms": 6.94,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 22,
+   "astar_ms": 3.92,
+   "astar_cost": 0.1376,
+   "msg": "lpastar: 6 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 11.788,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "pre_grasp",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "pre-grasp above red_cube"
+  },
+  {
+   "t": 15.788,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "approach",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "approach red_cube"
+  },
+  {
+   "t": 18.048,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "grasp",
+   "on": true,
+   "msg": "pump on"
+  },
+  {
+   "t": 18.568,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "lift",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "lift"
+  },
+  {
+   "t": 20.708,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 20.808,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.3414,
+   "length": 0.3138,
+   "expanded": 160,
+   "ms": 173.43,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 154,
+   "astar_ms": 53.92,
+   "astar_cost": 0.3414,
+   "msg": "lpastar: 16 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 21.088,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 25.368,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "place",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "place"
+  },
+  {
+   "t": 27.108,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "release",
+   "on": false,
+   "msg": "pump off"
+  },
+  {
+   "t": 27.728,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "retreat",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "retreat"
+  },
+  {
+   "t": 29.47,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "return home"
+  },
+  {
+   "t": 29.53,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "home",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "home"
+  },
+  {
+   "t": 32.65,
+   "log": "state",
+   "state": "COMPLETED",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "COMPLETED",
+   "note": "red_cube placed at [0.08, 0.2]"
+  },
+  {
+   "t": 32.65,
+   "log": "task_end",
+   "state": "COMPLETED",
+   "phase": "home",
+   "success": true,
+   "message": "red_cube placed at [0.08, 0.2]",
+   "time_s": 21.88,
+   "failures": 0,
+   "recoveries": 0,
+   "replans": 0
+  },
+  {
+   "t": 33.33,
+   "log": "state",
+   "state": "IDLE",
+   "phase": "home",
+   "frm": "COMPLETED",
+   "to": "IDLE",
+   "note": "ready"
+  }
+ ]
+}

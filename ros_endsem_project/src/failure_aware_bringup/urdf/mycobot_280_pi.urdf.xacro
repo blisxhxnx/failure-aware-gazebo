@@ -1,0 +1,326 @@
+<?xml version="1.0"?>
+<!--
+  Elephant Robotics myCobot 280 Pi + suction pump, for failure-aware manipulation.
+
+  Kinematics (joint names, origins, axes, limits) and visual meshes are taken unchanged from the
+  vendor description: mycobot_description/urdf/mycobot_280_pi/mycobot_280_pi_with_pump.urdf
+  (elephantrobotics/mycobot_ros2 @ d42ff61).
+
+  Added here (vendor file has none of these):
+    * inertial blocks (ESTIMATED masses, box inertia from mesh extents; total moving mass ~0.55 kg)
+    * primitive collision geometry fitted to the mesh bounding boxes (used identically by
+      Gazebo and MoveIt; cheap and stable on a CPU-only VM)
+    * suction_tcp frame at the tip of the suction cup (+z = approach direction)
+    * world root link, mounting plate, eye-to-hand RGB-D camera on a pole (single TF source)
+    * ros2_control block: Gazebo (gz_ros2_control) only when use_sim:=true. On the real robot the
+      same controller action is served by failure_aware_hardware/hardware_adapter_node.
+    * Gazebo-only DetachableJoint per graspable object (simulated suction; see suction_gripper_sim)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mycobot_280_pi">
+
+  <xacro:arg name="use_sim" default="true"/>
+  <xacro:arg name="scene_file" default="$(find failure_aware_bringup)/config/scene.yaml"/>
+  <xacro:arg name="controllers_file" default="$(find failure_aware_bringup)/config/ros2_controllers.yaml"/>
+
+  <xacro:property name="use_sim" value="$(arg use_sim)"/>
+  <xacro:property name="scene_yaml" value="${xacro.load_yaml('$(arg scene_file)')}"/>
+  <xacro:property name="scene" value="${scene_yaml['scene']}"/>
+  <xacro:property name="mount" value="${scene['robot_mount']['xyz']}"/>
+  <xacro:property name="plate" value="${scene['robot_mount']['plate_size']}"/>
+  <xacro:property name="cam" value="${scene['camera']}"/>
+  <xacro:property name="table_z" value="${scene['table']['top_z']}"/>
+  <xacro:property name="mesh" value="package://mycobot_description/urdf/mycobot_280_pi"/>
+  <!-- joint1_pi / joint5 vendor .dae use <polygons>+<instance_node>, unsupported by Ignition's COLLADA
+       loader; converted 1:1 (same coordinates, metres) to OBJ with assimp. See README. -->
+  <xacro:property name="mesh_conv" value="package://failure_aware_bringup/meshes"/>
+  <xacro:property name="PI" value="3.14159265"/>
+
+  <!-- box inertia about the COM -->
+  <xacro:macro name="box_inertial" params="m x y z cx cy cz">
+    <inertial>
+      <origin xyz="${cx} ${cy} ${cz}" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12.0}" ixy="0" ixz="0"
+               iyy="${m*(x*x+z*z)/12.0}" iyz="0" izz="${m*(x*x+y*y)/12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- link with vendor mesh visual + box collision fitted to the mesh extents -->
+  <xacro:macro name="arm_link" params="name meshfile meshdir:=${mesh} vxyz vrpy m sx sy sz cx cy cz">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${vxyz}" rpy="${vrpy}"/>
+        <geometry><mesh filename="${meshdir}/${meshfile}"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="${cx} ${cy} ${cz}" rpy="0 0 0"/>
+        <geometry><box size="${sx} ${sy} ${sz}"/></geometry>
+      </collision>
+      <xacro:box_inertial m="${m}" x="${sx}" y="${sy}" z="${sz}" cx="${cx}" cy="${cy}" cz="${cz}"/>
+    </link>
+  </xacro:macro>
+
+  <!-- ===================== world, bench mounting plate ===================== -->
+  <link name="world"/>
+
+  <link name="mount_plate">
+    <visual>
+      <origin xyz="0 0 ${-plate[2]/2}"/>
+      <geometry><box size="${plate[0]} ${plate[1]} ${plate[2]}"/></geometry>
+      <material name="anodized_dark"><color rgba="0.18 0.19 0.21 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${-plate[2]/2}"/>
+      <geometry><box size="${plate[0]} ${plate[1]} ${plate[2]}"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.5" x="${plate[0]}" y="${plate[1]}" z="${plate[2]}" cx="0" cy="0" cz="${-plate[2]/2}"/>
+  </link>
+  <joint name="world_to_mount_plate" type="fixed">
+    <parent link="world"/><child link="mount_plate"/>
+    <origin xyz="${mount[0]} ${mount[1]} ${mount[2]-0.030}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== myCobot 280 Pi (vendor kinematics) ===================== -->
+  <xacro:arm_link name="g_base" meshfile="G_base.dae" vxyz="0 0 -0.03" vrpy="0 0 1.5708"
+                  m="0.30" sx="0.110" sy="0.150" sz="0.032" cx="0" cy="0" cz="-0.014"/>
+  <joint name="mount_plate_to_g_base" type="fixed">
+    <parent link="mount_plate"/><child link="g_base"/>
+    <origin xyz="0 0 0.030" rpy="0 0 0"/>
+  </joint>
+
+  <!-- pump unit sits beside the base (vendor pose, lifted 7 mm so it rests on the plate) -->
+  <link name="pump_box">
+    <visual>
+      <origin xyz="0.0 -0.15 0.007" rpy="1.5708 3.14159 0"/>
+      <geometry><mesh filename="${mesh}/pump_box.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.15 -0.0115"/>
+      <geometry><box size="0.072 0.052 0.037"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.10" x="0.072" y="0.052" z="0.037" cx="0" cy="-0.15" cz="-0.0115"/>
+  </link>
+  <joint name="g_base_to_pump_box" type="fixed">
+    <parent link="g_base"/><child link="pump_box"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:arm_link name="joint1" meshfile="joint1_pi.obj" meshdir="${mesh_conv}" vxyz="0 0 0" vrpy="0 0 0"
+                  m="0.25" sx="0.0985" sy="0.0926" sz="0.0809" cx="-0.0012" cy="0" cz="0.0405"/>
+  <joint name="g_base_to_joint1" type="fixed">
+    <parent link="g_base"/><child link="joint1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:arm_link name="joint2" meshfile="joint2.dae" vxyz="0 0 -0.06096" vrpy="0 0 -1.5708"
+                  m="0.14" sx="0.048" sy="0.0606" sz="0.0871" cx="0" cy="-0.0063" cz="-0.0207"/>
+  <xacro:arm_link name="joint3" meshfile="joint3.dae" vxyz="0 0 0.03256" vrpy="0 -1.5708 0"
+                  m="0.12" sx="0.156" sy="0.048" sz="0.0554" cx="-0.054" cy="0" cz="0.0576"/>
+  <xacro:arm_link name="joint4" meshfile="joint4.dae" vxyz="0 0 0.03056" vrpy="0 -1.5708 0"
+                  m="0.10" sx="0.1368" sy="0.0432" sz="0.0578" cx="-0.0468" cy="0" cz="0.0065"/>
+  <xacro:arm_link name="joint5" meshfile="joint5.obj" meshdir="${mesh_conv}" vxyz="0 -0.001 -0.0345" vrpy="0 -1.5708 1.5708"
+                  m="0.07" sx="0.0385" sy="0.0563" sz="0.0528" cx="0.0002" cy="-0.0095" cz="-0.0081"/>
+  <xacro:arm_link name="joint6" meshfile="joint6.dae" vxyz="0 0 -0.038" vrpy="0 0 0"
+                  m="0.06" sx="0.0384" sy="0.0567" sz="0.0571" cx="0" cy="0.0068" cz="-0.0095"/>
+
+  <link name="joint6_flange">
+    <visual>
+      <origin xyz="0 0 -0.012" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh}/joint7.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0052"/>
+      <geometry><cylinder radius="0.0192" length="0.0137"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.015" x="0.038" y="0.038" z="0.0137" cx="0" cy="0" cz="-0.0052"/>
+  </link>
+
+  <link name="pump_head">
+    <visual>
+      <origin xyz="0 -0.008 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh}/pump_head.dae"/></geometry>
+    </visual>
+    <collision>
+      <!-- cylinder along +y of pump_head (= tool axis); ends 2 mm short of the cup lip -->
+      <origin xyz="0 0.0346 -0.0011" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0123" length="0.0832"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.02" x="0.0246" y="0.0872" z="0.0246" cx="0" cy="0.0356" cz="-0.0011"/>
+  </link>
+
+  <!-- tool centre point: centre of the suction cup lip, z = approach direction -->
+  <link name="suction_tcp"/>
+
+  <!-- vendor joints (unchanged origins/axes/limits). Effort/velocity were 1000/0 in the vendor
+       file (unusable for dynamics); values below are simulation parameters, see README. -->
+  <joint name="joint2_to_joint1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="5.0" lower="-2.9321" upper="2.9321" velocity="2.0"/>
+    <dynamics damping="0.05" friction="0.0"/>
+    <parent link="joint1"/><child link="joint2"/>
+    <origin xyz="0 0 0.13956" rpy="0 0 0"/>
+  </joint>
+  <joint name="joint3_to_joint2" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="5.0" lower="-2.4434" upper="2.4434" velocity="2.0"/>
+    <dynamics damping="0.05" friction="0.0"/>
+    <parent link="joint2"/><child link="joint3"/>
+    <origin xyz="0 0 -0.001" rpy="0 1.5708 -1.5708"/>
+  </joint>
+  <joint name="joint4_to_joint3" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="4.0" lower="-2.6179" upper="2.6179" velocity="2.0"/>
+    <dynamics damping="0.05" friction="0.0"/>
+    <parent link="joint3"/><child link="joint4"/>
+    <origin xyz="-0.1104 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="joint5_to_joint4" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="2.0" lower="-2.6179" upper="2.6179" velocity="2.0"/>
+    <dynamics damping="0.03" friction="0.0"/>
+    <parent link="joint4"/><child link="joint5"/>
+    <origin xyz="-0.096 0 0.06462" rpy="0 0 -1.5708"/>
+  </joint>
+  <joint name="joint6_to_joint5" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="2.0" lower="-2.7052" upper="2.7925" velocity="2.0"/>
+    <dynamics damping="0.03" friction="0.0"/>
+    <parent link="joint5"/><child link="joint6"/>
+    <origin xyz="0 -0.07318 -0.001" rpy="1.5708 -1.5708 0"/>
+  </joint>
+  <joint name="joint6output_to_joint6" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="1.5" lower="-3.14159" upper="3.14159" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+    <parent link="joint6"/><child link="joint6_flange"/>
+    <origin xyz="0 0.0456 0" rpy="-1.5708 0 0"/>
+  </joint>
+  <joint name="joint6output_to_pump_head" type="fixed">
+    <parent link="joint6_flange"/><child link="pump_head"/>
+    <origin xyz="0 0 0.01" rpy="1.579 0 0"/>
+  </joint>
+  <joint name="joint6_flange_to_suction_tcp" type="fixed">
+    <parent link="joint6_flange"/><child link="suction_tcp"/>
+    <origin xyz="0 0 0.0892" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== eye-to-hand RGB-D camera ===================== -->
+  <xacro:property name="pole_h" value="${cam['xyz'][2] - table_z}"/>
+  <link name="camera_pole">
+    <visual>
+      <origin xyz="0 0 ${pole_h/2}"/>
+      <geometry><cylinder radius="0.012" length="${pole_h}"/></geometry>
+      <material name="aluminium"><color rgba="0.72 0.74 0.77 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.004"/>
+      <geometry><cylinder radius="0.06" length="0.008"/></geometry>
+      <material name="anodized_dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${pole_h/2}"/>
+      <geometry><cylinder radius="0.015" length="${pole_h}"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.8" x="0.03" y="0.03" z="${pole_h}" cx="0" cy="0" cz="${pole_h/2}"/>
+  </link>
+  <joint name="world_to_camera_pole" type="fixed">
+    <parent link="world"/><child link="camera_pole"/>
+    <origin xyz="${cam['xyz'][0]+0.03} ${cam['xyz'][1]} ${table_z}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry><box size="0.025 0.09 0.025"/></geometry>
+      <material name="camera_black"><color rgba="0.05 0.05 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0128 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.008" length="0.002"/></geometry>
+      <material name="lens"><color rgba="0.1 0.2 0.35 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.025 0.09 0.025"/></geometry>
+    </collision>
+    <xacro:box_inertial m="0.07" x="0.025" y="0.09" z="0.025" cx="0" cy="0" cz="0"/>
+  </link>
+  <joint name="world_to_camera_link" type="fixed">
+    <parent link="world"/><child link="camera_link"/>
+    <origin xyz="${cam['xyz'][0]} ${cam['xyz'][1]} ${cam['xyz'][2]}"
+            rpy="${cam['rpy'][0]} ${cam['rpy'][1]} ${cam['rpy'][2]}"/>
+  </joint>
+  <!-- REP-103 optical frame: z forward, x right, y down -->
+  <link name="camera_color_optical_frame"/>
+  <joint name="camera_link_to_optical" type="fixed">
+    <parent link="camera_link"/><child link="camera_color_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <!-- ===================== simulation-only blocks ===================== -->
+  <xacro:if value="${use_sim}">
+    <ros2_control name="GazeboSystem" type="system">
+      <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+      <xacro:property name="home" value="${scene['home_joints']}"/>
+      <xacro:macro name="ctrl_joint" params="jname init">
+        <joint name="${jname}">
+          <command_interface name="position"/>
+          <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+          <state_interface name="velocity"/>
+        </joint>
+      </xacro:macro>
+      <xacro:ctrl_joint jname="joint2_to_joint1" init="${home[0]}"/>
+      <xacro:ctrl_joint jname="joint3_to_joint2" init="${home[1]}"/>
+      <xacro:ctrl_joint jname="joint4_to_joint3" init="${home[2]}"/>
+      <xacro:ctrl_joint jname="joint5_to_joint4" init="${home[3]}"/>
+      <xacro:ctrl_joint jname="joint6_to_joint5" init="${home[4]}"/>
+      <xacro:ctrl_joint jname="joint6output_to_joint6" init="${home[5]}"/>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+      </plugin>
+    </gazebo>
+
+    <!-- simulated suction: one detachable fixed joint per graspable object -->
+    <xacro:macro name="suction_joint" params="obj">
+      <gazebo>
+        <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+          <parent_link>joint6_flange</parent_link>
+          <child_model>${obj}</child_model>
+          <child_link>link</child_link>
+          <attach_topic>/sim/suction/${obj}/attach</attach_topic>
+          <detach_topic>/sim/suction/${obj}/detach</detach_topic>
+          <output_topic>/sim/suction/${obj}/state</output_topic>
+          <suppress_child_warning>true</suppress_child_warning>
+        </plugin>
+      </gazebo>
+    </xacro:macro>
+    <xacro:macro name="suction_joints" params="objs">
+      <xacro:if value="${len(objs) > 0}">
+        <xacro:suction_joint obj="${objs[0]['id']}"/>
+        <xacro:suction_joints objs="${objs[1:]}"/>
+      </xacro:if>
+    </xacro:macro>
+    <xacro:suction_joints objs="${scene_yaml['objects']}"/>
+
+    <gazebo reference="camera_link">
+      <sensor name="rgbd_camera" type="rgbd_camera">
+        <always_on>true</always_on>
+        <update_rate>${cam['rate']}</update_rate>
+        <visualize>false</visualize>
+        <topic>/sim/camera</topic>
+        <ignition_frame_id>camera_color_optical_frame</ignition_frame_id>
+        <camera>
+          <horizontal_fov>${cam['hfov']}</horizontal_fov>
+          <image><width>${cam['width']}</width><height>${cam['height']}</height><format>R8G8B8</format></image>
+          <clip><near>0.10</near><far>3.0</far></clip>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.004</stddev></noise>
+          <depth_camera><clip><near>0.10</near><far>3.0</far></clip></depth_camera>
+        </camera>
+      </sensor>
+    </gazebo>
+
+    <gazebo reference="g_base"><material>Gazebo/White</material></gazebo>
+  </xacro:if>
+</robot>

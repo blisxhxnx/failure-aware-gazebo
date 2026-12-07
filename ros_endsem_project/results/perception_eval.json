@@ -1,0 +1,95 @@
+{
+ "static": {
+  "frames": 40,
+  "detection_rate": {
+   "red_cube": 1.0,
+   "blue_cube": 1.0,
+   "green_cylinder": 1.0,
+   "yellow_block": 1.0,
+   "purple_plate": 1.0
+  },
+  "loc_err_mm_mean": {
+   "red_cube": 2.65,
+   "blue_cube": 2.52,
+   "green_cylinder": 2.57,
+   "yellow_block": 2.68,
+   "purple_plate": 2.85
+  },
+  "loc_err_mm_max": {
+   "red_cube": 3.19,
+   "blue_cube": 3.04,
+   "green_cylinder": 2.95,
+   "yellow_block": 3.26,
+   "purple_plate": 3.41
+  },
+  "false_positive_tracks_per_frame": 0.0,
+  "latency_s_mean": 0.1247,
+  "latency_s_p95": 0.154,
+  "update_rate_hz_sim": 4.0
+ },
+ "checks": [
+  {
+   "name": "static detection",
+   "pass": true,
+   "detail": "rates {'red_cube': 1.0, 'blue_cube': 1.0, 'green_cylinder': 1.0, 'yellow_block': 1.0, 'purple_plate': 1.0}, fp 0"
+  },
+  {
+   "name": "static localisation",
+   "pass": true,
+   "detail": "mean 2.7 mm, max 3.4 mm"
+  },
+  {
+   "name": "partial occlusion by the arm -> still TRACKED, < 1 cm",
+   "pass": true,
+   "detail": "TCP 0.10 m along camera ray; statuses ['TRACKED']; at hover TRACKED; after TRACKED"
+  },
+  {
+   "name": "movement tracked",
+   "pass": true,
+   "detail": "error after move 2.6 mm"
+  },
+  {
+   "name": "removal -> LOST",
+   "pass": true,
+   "detail": "LOST after 3 frames"
+  },
+  {
+   "name": "new obstacle detected",
+   "pass": true,
+   "detail": "pillar xy error 3.8 mm"
+  },
+  {
+   "name": "no spurious objects with the pillar in view",
+   "pass": true,
+   "detail": "unknown tracks: []"
+  },
+  {
+   "name": "full occlusion -> OCCLUDED, never LOST",
+   "pass": true,
+   "detail": "green_cylinder statuses behind the pillar ['OCCLUDED']"
+  },
+  {
+   "name": "occluded object re-acquired",
+   "pass": true,
+   "detail": "green_cylinder TRACKED after the pillar left"
+  },
+  {
+   "name": "restored scene re-detected",
+   "pass": true,
+   "detail": "purple_plate TRACKED"
+  }
+ ],
+ "partial_occlusion": {
+  "statuses": [
+   "TRACKED"
+  ],
+  "at_hover": "TRACKED",
+  "after": "TRACKED"
+ },
+ "removal_frames_to_lost": 3,
+ "full_occlusion": [
+  "OCCLUDED"
+ ],
+ "passed": 10,
+ "total": 10
+}

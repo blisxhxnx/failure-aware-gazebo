@@ -1,0 +1,16 @@
+# Same controller name/action in simulation (gz_ros2_control JTC) and on hardware
+# (failure_aware_hardware/hardware_adapter_node serves the identical action).
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names: [arm_group_controller]
+  arm_group_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints: [joint2_to_joint1, joint3_to_joint2, joint4_to_joint3, joint5_to_joint4, joint6_to_joint5, joint6output_to_joint6]
+trajectory_execution:
+  allowed_execution_duration_scaling: 3.0     # sim may run slower than real time
+  allowed_goal_duration_margin: 2.0
+  allowed_start_tolerance: 0.05
+  execution_duration_monitoring: false        # deviation/timing is owned by deviation_monitor_node
+moveit_manage_controllers: false

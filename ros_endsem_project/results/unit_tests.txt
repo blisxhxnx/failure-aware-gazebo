@@ -1,0 +1,8 @@
+failure_aware_planning       24 passed in 3.15s
+failure_aware_perception     10 passed in 1.66s
+failure_aware_monitors       5 passed in 0.23s
+failure_aware_recovery       10 passed in 0.03s
+failure_aware_core           8 passed in 0.04s
+failure_aware_hardware       9 passed in 1.16s
+failure_aware_benchmarks     1 passed in 3.18s
+TOTAL passed: 67

@@ -1,0 +1,42 @@
+# Single source of truth for the laboratory scene.
+# Read by: world generator (Gazebo), URDF xacro (suction joints), perception (class library),
+# planning-scene manager (static furniture), scenario runner, benchmarks.
+# Frames: world = floor origin, +x points from the robot towards the camera, +z up.
+scene:
+  world_name: lab
+  table:            {center: [0.25, 0.0], size: [1.00, 0.90], top_z: 0.75}
+  robot_mount:      {xyz: [0.0, 0.0, 0.79], plate_size: [0.16, 0.20, 0.01]}   # g_base frame (top of the G-base plate)
+  camera:           # eye-to-hand RGB-D camera on a pole at the far edge of the bench
+    xyz: [0.55, 0.0, 1.17]
+    rpy: [0.0, 0.7854, 3.14159]     # camera_link (x forward); pitched 45 deg down towards the robot
+    width: 480
+    height: 360
+    hfov: 1.2
+    rate: 4.0
+  render:
+    shadows: false        # software rendering (no GPU in the VM): shadows cost ~2x per camera frame
+  place_tray:       {id: place_tray, center: [0.08, 0.20], size: [0.10, 0.10, 0.015], wall: 0.004}   # x=0.05 caused joint1/joint3 self-collision on the top-down descent
+  home_joints:      [0.0, 0.35, -1.25, -0.65, 0.0, 0.0]   # safe "observe" posture (rad), arm clear of camera view
+
+objects:            # graspable objects (suction from the top); 'color' drives HSV segmentation
+  - {id: red_cube,       class: cube,     color: red,    shape: box,      size: [0.030, 0.030, 0.030], xy: [0.17, -0.10], yaw: 0.0, mass: 0.030}
+  - {id: blue_cube,      class: cube,     color: blue,   shape: box,      size: [0.030, 0.030, 0.030], xy: [0.23,  0.04], yaw: 0.3, mass: 0.030}
+  - {id: green_cylinder, class: cylinder, color: green,  shape: cylinder, size: [0.030, 0.030, 0.040], xy: [0.12,  0.12], yaw: 0.0, mass: 0.030}
+  - {id: yellow_block,   class: block,    color: yellow, shape: box,      size: [0.050, 0.025, 0.025], xy: [0.24, -0.07], yaw: 0.5, mass: 0.035}
+  - {id: purple_plate,   class: plate,    color: purple, shape: box,      size: [0.040, 0.025, 0.012], xy: [0.10, -0.20], yaw: -0.4, mass: 0.015}
+
+dynamic_obstacle:   # moved by the scenario runner; perceived by colour (orange) like everything else
+  id: orange_pillar
+  class: pillar
+  color: orange
+  size: [0.04, 0.04, 0.20]
+  parked_xy: [0.62, 0.38]          # off to the side of the bench, out of the workspace
+  intrusion_xy: [0.155, 0.045]     # FALLBACK only: scenario_runner places the pillar on the ACTIVE route (computed live)
+
+colors:             # HSV ranges for OpenCV (H in [0,180]); two ranges allowed (red wraps)
+  red:    [[0, 120, 70, 6, 255, 255], [172, 120, 70, 180, 255, 255]]
+  orange: [[8, 140, 90, 23, 255, 255]]   # measured: lit top face H=22 (V clipped), sides H=17
+  yellow: [[25, 120, 90, 34, 255, 255]]  # measured: yellow_block H 27-30, e-stop H 27
+  green:  [[45, 100, 50, 85, 255, 255]]
+  blue:   [[100, 140, 50, 125, 255, 255]]
+  purple: [[133, 80, 50, 160, 255, 255]]

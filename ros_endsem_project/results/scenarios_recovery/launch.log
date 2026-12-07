@@ -1,0 +1,674 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-06-20-12-22-114935-SRNSlaptop-4551
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [4566]
+[INFO] [clock_throttle-2]: process started with pid [4568]
+[INFO] [robot_state_publisher-3]: process started with pid [4570]
+[INFO] [parameter_bridge-4]: process started with pid [4572]
+[clock_throttle-2] [INFO] [1796568142.468516690] [clock_throttle]: relaying /sim/clock_raw -> /clock every 0.020 s of sim time
+[robot_state_publisher-3] [INFO] [1796568142.583863075] [robot_state_publisher]: got segment camera_color_optical_frame
+[robot_state_publisher-3] [INFO] [1796568142.584092700] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-3] [INFO] [1796568142.584116553] [robot_state_publisher]: got segment camera_pole
+[robot_state_publisher-3] [INFO] [1796568142.584123220] [robot_state_publisher]: got segment g_base
+[robot_state_publisher-3] [INFO] [1796568142.584130889] [robot_state_publisher]: got segment joint1
+[robot_state_publisher-3] [INFO] [1796568142.584138324] [robot_state_publisher]: got segment joint2
+[robot_state_publisher-3] [INFO] [1796568142.584145463] [robot_state_publisher]: got segment joint3
+[robot_state_publisher-3] [INFO] [1796568142.584152041] [robot_state_publisher]: got segment joint4
+[robot_state_publisher-3] [INFO] [1796568142.584159398] [robot_state_publisher]: got segment joint5
+[robot_state_publisher-3] [INFO] [1796568142.584166098] [robot_state_publisher]: got segment joint6
+[robot_state_publisher-3] [INFO] [1796568142.584172923] [robot_state_publisher]: got segment joint6_flange
+[robot_state_publisher-3] [INFO] [1796568142.584179661] [robot_state_publisher]: got segment mount_plate
+[robot_state_publisher-3] [INFO] [1796568142.584186380] [robot_state_publisher]: got segment pump_box
+[robot_state_publisher-3] [INFO] [1796568142.584322199] [robot_state_publisher]: got segment pump_head
+[robot_state_publisher-3] [INFO] [1796568142.584333070] [robot_state_publisher]: got segment suction_tcp
+[robot_state_publisher-3] [INFO] [1796568142.584339896] [robot_state_publisher]: got segment world
+[parameter_bridge-4] [INFO] [1796568143.590233602] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /sim/clock_raw (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.592642006] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/camera/image (ignition.msgs.Image) -> /camera/color/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.596681907] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/camera/depth_image (ignition.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.597905687] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/camera/camera_info (ignition.msgs.CameraInfo) -> /camera/color/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.599069949] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/scenario_banner (sensor_msgs/msg/Image) -> /sim/scenario_banner (ignition.msgs.Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.602165582] [gz_bridge]: Creating GZ->ROS Bridge: [/world/lab/dynamic_pose/info (ignition.msgs.Pose_V) -> /sim/ground_truth/poses (tf2_msgs/msg/TFMessage)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796568143.608148962] [gz_bridge]: Creating ROS->GZ Bridge: [/world/lab/wrench/persistent (ros_gz_interfaces/msg/EntityWrench) -> /world/lab/wrench/persistent (ignition.msgs.EntityWrench)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.611920390] [gz_bridge]: Creating ROS->GZ Bridge: [/world/lab/wrench/clear (ros_gz_interfaces/msg/Entity) -> /world/lab/wrench/clear (ignition.msgs.Entity)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.613404364] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/red_cube/attach (std_msgs/msg/Empty) -> /sim/suction/red_cube/attach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.615714572] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/red_cube/detach (std_msgs/msg/Empty) -> /sim/suction/red_cube/detach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.618396281] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/suction/red_cube/state (ignition.msgs.StringMsg) -> /sim/suction/red_cube/state (std_msgs/msg/String)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.619554691] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/blue_cube/attach (std_msgs/msg/Empty) -> /sim/suction/blue_cube/attach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.621840857] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/blue_cube/detach (std_msgs/msg/Empty) -> /sim/suction/blue_cube/detach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.622905397] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/suction/blue_cube/state (ignition.msgs.StringMsg) -> /sim/suction/blue_cube/state (std_msgs/msg/String)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.623897267] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/green_cylinder/attach (std_msgs/msg/Empty) -> /sim/suction/green_cylinder/attach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.625582344] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/green_cylinder/detach (std_msgs/msg/Empty) -> /sim/suction/green_cylinder/detach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.626629383] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/suction/green_cylinder/state (ignition.msgs.StringMsg) -> /sim/suction/green_cylinder/state (std_msgs/msg/String)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.628048433] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/yellow_block/attach (std_msgs/msg/Empty) -> /sim/suction/yellow_block/attach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.629299422] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/yellow_block/detach (std_msgs/msg/Empty) -> /sim/suction/yellow_block/detach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.630918090] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/suction/yellow_block/state (ignition.msgs.StringMsg) -> /sim/suction/yellow_block/state (std_msgs/msg/String)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.631818690] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/purple_plate/attach (std_msgs/msg/Empty) -> /sim/suction/purple_plate/attach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.632971145] [gz_bridge]: Creating ROS->GZ Bridge: [/sim/suction/purple_plate/detach (std_msgs/msg/Empty) -> /sim/suction/purple_plate/detach (ignition.msgs.Empty)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796568143.634421028] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/suction/purple_plate/state (ignition.msgs.StringMsg) -> /sim/suction/purple_plate/state (std_msgs/msg/String)] (Lazy 0)
+[INFO] [create-5]: process started with pid [4621]
+[create-5] [INFO] [1796568146.885199947] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-5] [INFO] [1796568147.110720590] [ros_gz_sim]: Requested creation of entity.
+[create-5] [INFO] [1796568147.111590923] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-5]: process has finished cleanly [pid 4621]
+[INFO] [spawner-6]: process started with pid [4639]
+[gazebo-1] [INFO] [1796568147.378474655] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[gazebo-1] [INFO] [1796568147.378605133] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[gazebo-1] [INFO] [1796568147.462607499] [gz_ros2_control]: connected to service!! robot_state_publisher asking for robot_description
+[gazebo-1] [INFO] [1796568147.464449126] [gz_ros2_control]: Received URDF from param server
+[gazebo-1] [INFO] [1796568147.467107933] [gz_ros2_control]: [gz_ros2_control] Fixed joint ['world_to_camera_link'] (Entity='245') is skipped.
+[gazebo-1] [INFO] [1796568147.467457282] [gz_ros2_control]: [gz_ros2_control] Fixed joint ['world_to_camera_pole'] (Entity='246') is skipped.
+[gazebo-1] [INFO] [1796568147.469980441] [gz_ros2_control]: [gz_ros2_control] Fixed joint ['world_to_mount_plate'] (Entity='247') is skipped.
+[gazebo-1] [INFO] [1796568147.481614779] [gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1796568147.481776753] [gz_ros2_control]: Loading joint: joint2_to_joint1
+[gazebo-1] [INFO] [1796568147.481810118] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.481820357] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.481830917] [gz_ros2_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1796568147.481842278] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.481850422] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.481857329] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.481893311] [gz_ros2_control]: Loading joint: joint3_to_joint2
+[gazebo-1] [INFO] [1796568147.481905664] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.481914125] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.481922846] [gz_ros2_control]: 			 found initial value: 0.350000
+[gazebo-1] [INFO] [1796568147.481931842] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.481938568] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.481945313] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.481972328] [gz_ros2_control]: Loading joint: joint4_to_joint3
+[gazebo-1] [INFO] [1796568147.481983014] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.481990697] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.481998902] [gz_ros2_control]: 			 found initial value: -1.250000
+[gazebo-1] [INFO] [1796568147.482007426] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.482015129] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.482022660] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482053097] [gz_ros2_control]: Loading joint: joint5_to_joint4
+[gazebo-1] [INFO] [1796568147.482065390] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.482073448] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482080823] [gz_ros2_control]: 			 found initial value: -0.650000
+[gazebo-1] [INFO] [1796568147.482091083] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.482098521] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.482106054] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482130736] [gz_ros2_control]: Loading joint: joint6_to_joint5
+[gazebo-1] [INFO] [1796568147.482142323] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.482150295] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482164737] [gz_ros2_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1796568147.482201643] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.482227543] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.482237944] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482265614] [gz_ros2_control]: Loading joint: joint6output_to_joint6
+[gazebo-1] [INFO] [1796568147.482291310] [gz_ros2_control]: 	State:
+[gazebo-1] [INFO] [1796568147.482568221] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.482592699] [gz_ros2_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1796568147.482603451] [gz_ros2_control]: 		 velocity
+[gazebo-1] [INFO] [1796568147.482609965] [gz_ros2_control]: 	Command:
+[gazebo-1] [INFO] [1796568147.482617088] [gz_ros2_control]: 		 position
+[gazebo-1] [INFO] [1796568147.483026168] [resource_manager]: Initialize hardware 'GazeboSystem' 
+[gazebo-1] [INFO] [1796568147.484294274] [resource_manager]: Successful initialization of hardware 'GazeboSystem'
+[gazebo-1] [INFO] [1796568147.484394719] [resource_manager]: 'configure' hardware 'GazeboSystem' 
+[gazebo-1] [INFO] [1796568147.484409590] [gz_ros2_control]: System Successfully configured!
+[gazebo-1] [INFO] [1796568147.484446726] [resource_manager]: Successful 'configure' of hardware 'GazeboSystem'
+[gazebo-1] [INFO] [1796568147.484456283] [resource_manager]: 'activate' hardware 'GazeboSystem' 
+[gazebo-1] [INFO] [1796568147.484474423] [resource_manager]: Successful 'activate' of hardware 'GazeboSystem'
+[gazebo-1] [INFO] [1796568147.484575407] [gz_ros2_control]: Loading controller_manager
+[gazebo-1] [WARN] [1796568147.597690583] [gz_ros2_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.002 s).
+[spawner-6] [INFO] [1796568148.044134571] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [INFO] [1796568148.051495438] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-6] [INFO] [1796568151.554580574] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[gazebo-1] [INFO] [1796568151.641838747] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796568151.642592666] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-6] [INFO] [1796568151.950734137] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-6]: process has finished cleanly [pid 4639]
+[INFO] [spawner-7]: process started with pid [4698]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | mycobot_280_pi) The name [fixed] is a duplicate, so it has been renamed to [fixed(1)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | mycobot_280_pi) The name [link:c] is a duplicate, so it has been renamed to [link:c(1)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | mycobot_280_pi) The name [fixed] is a duplicate, so it has been renamed to [fixed(2)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | mycobot_280_pi) The name [link:c] is a duplicate, so it has been renamed to [link:c(2)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | mycobot_280_pi) The name [fixed] is a duplicate, so it has been renamed to [fixed(3)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | mycobot_280_pi) The name [link:c] is a duplicate, so it has been renamed to [link:c(3)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | mycobot_280_pi) The name [fixed] is a duplicate, so it has been renamed to [fixed(4)]
+[gazebo-1] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | mycobot_280_pi) The name [link:c] is a duplicate, so it has been renamed to [link:c(4)]
+[gazebo-1] [INFO] [1796568153.334129607] [controller_manager]: Loading controller 'arm_group_controller'
+[gazebo-1] [WARN] [1796568153.400023322] [arm_group_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-7] [INFO] [1796568153.437714956] [spawner_arm_group_controller]: [94mLoaded [1marm_group_controller[0m
+[gazebo-1] [INFO] [1796568153.442439351] [controller_manager]: Configuring controller 'arm_group_controller'
+[gazebo-1] [INFO] [1796568153.442768047] [arm_group_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1796568153.442870881] [arm_group_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1796568153.442908484] [arm_group_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1796568153.445398389] [arm_group_controller]: Controller state will be published at 50.00 Hz.
+[gazebo-1] [INFO] [1796568153.454342498] [arm_group_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-7] [INFO] [1796568153.496255276] [spawner_arm_group_controller]: [92mConfigured and activated [1marm_group_controller[0m
+[INFO] [spawner-7]: process has finished cleanly [pid 4698]
+[INFO] [suction_gripper_sim-8]: process started with pid [4716]
+[INFO] [failure_injector-9]: process started with pid [4718]
+[suction_gripper_sim-8] [INFO] [1796568155.784790324] [suction_gripper_sim]: Simulated suction gripper ready for ['red_cube', 'blue_cube', 'green_cylinder', 'yellow_block', 'purple_plate']
+[failure_injector-9] [INFO] [1796568155.878410464] [failure_injector]: failure injector ready (simulation only)
+[INFO] [move_group-10]: process started with pid [4748]
+[INFO] [vision_detector_node-11]: process started with pid [4750]
+[INFO] [perception_node-12]: process started with pid [4752]
+[INFO] [graph_planner_node-13]: process started with pid [4754]
+[INFO] [monitors_node-14]: process started with pid [4756]
+[INFO] [recovery_manager_node-15]: process started with pid [4758]
+[INFO] [supervisor_node-16]: process started with pid [4760]
+[move_group-10] [WARN] [1796568156.316261424] [moveit_robot_model.robot_model]: Could not identify parent group for end-effector 'suction_cup'
+[parameter_bridge-4] [INFO] [1796568156.694248851] [gz_bridge]: Passing message from ROS std_msgs/msg/Empty to Gazebo gz.msgs.Empty (showing msg only once per type)
+[move_group-10] [WARN] [1796568156.979826652] [moveit.ros.occupancy_map_monitor.middleware_handle]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[move_group-10] [ERROR] [1796568156.979895113] [moveit.ros.occupancy_map_monitor.middleware_handle]: No 3D sensor plugin(s) defined for octomap updates
+[suction_gripper_sim-8] [INFO] [1796568158.156122900] [suction_gripper_sim]: All suction joints released (start-up).
+[recovery_manager_node-15] [INFO] [1796568159.109071914] [recovery_manager_node]: recovery manager ready; limits {2: 3, 3: 4, 6: 2}, total 8
+[monitors_node-14] [INFO] [1796568159.920422521] [deviation_monitor_node]: deviation monitor: joint 0.15 rad, TCP 0.02 m, debounce 0.1 s
+[graph_planner_node-13] [INFO] [1796568160.110390301] [graph_planner_node]: lattice (14, 27, 9) (3402 vertices), res 0.02 m, clearance 0.03 m
+[supervisor_node-16] [INFO] [1796568160.709095139] [supervisor_node]: supervisor ready: /execute_manipulation
+[monitors_node-14] [INFO] [1796568160.868462962] [dynamic_obstacle_monitor_node]: dynamic obstacle monitor: clearance 0.015 m, stop 0.06 m
+[vision_detector_node-11] [INFO] [1796568161.549847250] [vision_detector_node]: RGB-D detector ready (backend hsv, 6 object models)
+[perception_node-12] [INFO] [1796568161.554930762] [perception_node]: perception tracker ready
+[perception_node-12] [INFO] [1796568161.924282506] [perception_node]: scene: new red_cube
+[perception_node-12] [INFO] [1796568161.926757325] [perception_node]: scene: new yellow_block
+[perception_node-12] [INFO] [1796568161.929465527] [perception_node]: scene: new green_cylinder
+[perception_node-12] [INFO] [1796568161.931715917] [perception_node]: scene: new blue_cube
+[perception_node-12] [INFO] [1796568161.932385032] [perception_node]: scene: new purple_plate
+[parameter_bridge-4] [INFO] [1796568168.674597698] [gz_bridge]: Passing message from ROS sensor_msgs/msg/Image to Gazebo gz.msgs.Image (showing msg only once per type)
+[parameter_bridge-4] [INFO] [1796568168.953353097] [gz_bridge]: Passing message from ROS ros_gz_interfaces/msg/Entity to Gazebo gz.msgs.Entity (showing msg only once per type)
+[failure_injector-9] [INFO] [1796568170.262715032] [failure_injector]: scene restored
+[move_group-10] [ERROR] [1796568172.590820250] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568172.708926908] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568172.791995421] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568172.864448232] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568172.883408061] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568172.942228809] [supervisor_node]: === task-0001: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568172.958923559] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568173.967586663] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568174.001432115] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 6.9 ms, reused=False | A*: 22 expanded, 3.9 ms
+[supervisor_node-16] [INFO] [1796568174.888734586] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568174.897564188] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568174.897715153] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568183.996741350] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568184.114947938] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568184.124121991] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568184.124192361] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568190.230657854] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568190.610672690] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568191.644864232] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568191.648878138] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568191.648946160] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568197.871610497] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568197.981910140] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568198.114416819] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568198.391441222] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 173.4 ms, reused=False | A*: 154 expanded, 53.9 ms
+[supervisor_node-16] [INFO] [1796568199.199694329] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568199.203050779] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568199.203125244] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568208.498067560] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568208.548741616] [supervisor_node]: [EXECUTING -> EXECUTING] place
+[gazebo-1] [INFO] [1796568208.555122904] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568208.555199216] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568212.066057267] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568212.125164604] [suction_gripper_sim]: vented, released red_cube
+[supervisor_node-16] [INFO] [1796568213.354774402] [supervisor_node]: [EXECUTING -> EXECUTING] retreat
+[gazebo-1] [INFO] [1796568213.359581089] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568213.359717039] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568216.991103720] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568217.056414616] [supervisor_node]: [EXECUTING -> PLANNING] return home
+[supervisor_node-16] [INFO] [1796568217.173359242] [supervisor_node]: [PLANNING -> EXECUTING] home
+[gazebo-1] [INFO] [1796568217.185690776] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568217.185816968] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568223.748344568] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568223.783889863] [supervisor_node]: [EXECUTING -> COMPLETED] red_cube placed at [0.08, 0.2]
+[supervisor_node-16] [INFO] [1796568223.793221279] [supervisor_node]: === task-0001 COMPLETED in 21.9 s: red_cube placed at [0.08, 0.2] (failures 0, recoveries 0, replans 0)
+[move_group-10] [ERROR] [1796568223.797222722] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568223.859143368] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568223.898949050] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568223.990524830] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568224.079184847] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568225.148814773] [supervisor_node]: [COMPLETED -> IDLE] ready
+[failure_injector-9] [INFO] [1796568228.831919826] [failure_injector]: scene restored
+[move_group-10] [ERROR] [1796568231.562504109] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568231.604753574] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568231.637660830] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568231.680060013] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568231.732033931] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568231.886578573] [supervisor_node]: === task-0002: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568231.889259382] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568232.644369471] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568232.695188906] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 5.2 ms, reused=False | A*: 22 expanded, 21.5 ms
+[supervisor_node-16] [INFO] [1796568233.315024519] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568233.333636234] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568233.333716296] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568242.148613519] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568242.244045636] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568242.254207116] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568242.254275577] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568246.826690009] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568247.596347203] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568248.679142758] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568248.681643402] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568248.681765436] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568253.048659812] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568253.126971865] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568253.273756365] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568253.434097397] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 71.2 ms, reused=False | A*: 154 expanded, 51.0 ms
+[supervisor_node-16] [INFO] [1796568254.091962900] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568254.094121690] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568254.094213883] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568263.151256246] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568263.187878724] [supervisor_node]: [EXECUTING -> EXECUTING] place
+[gazebo-1] [INFO] [1796568263.193462359] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568263.193553154] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568266.842266890] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568266.868504908] [suction_gripper_sim]: vented, released red_cube
+[supervisor_node-16] [INFO] [1796568268.129667945] [supervisor_node]: [EXECUTING -> EXECUTING] retreat
+[gazebo-1] [INFO] [1796568268.159792421] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568268.159883792] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568272.794441222] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568272.965099257] [supervisor_node]: [EXECUTING -> PLANNING] return home
+[supervisor_node-16] [INFO] [1796568273.074235824] [supervisor_node]: [PLANNING -> EXECUTING] home
+[gazebo-1] [INFO] [1796568273.098854074] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568273.098955080] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568279.427236550] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568279.447564232] [supervisor_node]: [EXECUTING -> COMPLETED] red_cube placed at [0.08, 0.2]
+[supervisor_node-16] [INFO] [1796568279.466206020] [supervisor_node]: === task-0002 COMPLETED in 21.8 s: red_cube placed at [0.08, 0.2] (failures 0, recoveries 0, replans 0)
+[move_group-10] [ERROR] [1796568279.478198212] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568279.535230539] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568279.573433946] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568279.643745380] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568279.695731312] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568280.662752518] [supervisor_node]: [COMPLETED -> IDLE] ready
+[failure_injector-9] [INFO] [1796568291.035567066] [failure_injector]: scene restored
+[move_group-10] [ERROR] [1796568293.546285304] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568293.588161891] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568293.645546990] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568293.672552799] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568293.714509623] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568293.814737900] [supervisor_node]: === task-0003: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568293.818539379] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568294.586503398] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568294.625663611] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 2.7 ms, reused=False | A*: 22 expanded, 4.5 ms
+[supervisor_node-16] [INFO] [1796568295.468376013] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568295.488547222] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568295.488908224] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568303.845513132] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568303.912993479] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568303.920812059] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568303.920884591] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568308.235004169] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568308.526848500] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568309.620038512] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568309.628830852] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568309.628913467] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568313.823678821] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568313.885758495] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568314.083466209] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568314.216668979] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 19.8 ms, reused=False | A*: 154 expanded, 44.3 ms
+[supervisor_node-16] [INFO] [1796568314.685929563] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568314.689208222] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568314.689292809] [arm_group_controller]: Accepted new action goal
+[parameter_bridge-4] [INFO] [1796568316.840992670] [gz_bridge]: Passing message from ROS ros_gz_interfaces/msg/EntityWrench to Gazebo gz.msgs.EntityWrench (showing msg only once per type)
+[failure_injector-9] [WARN] [1796568316.852029128] [failure_injector]: [INJECT] pushing mycobot_280_pi::joint6_flange with 50.0 N for 1.0 s
+[monitors_node-14] [WARN] [1796568317.302356247] [deviation_monitor_node]: FAILURE deviation_monitor_node-0001 TRAJECTORY_DEVIATION entity=joint2_to_joint1 mag=0.2752: tracking error TCP 4.4 cm, joint joint2_to_joint1 0.275 rad (thr 2.0 cm / 0.15 rad) at t=1.12/4.24 s
+[recovery_manager_node-15] [WARN] [1796568317.307812711] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for deviation_monitor_node-0001 TRAJECTORY_DEVIATION (attempt 1/3, stop=True): trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state
+[supervisor_node-16] [WARN] [1796568317.343042563] [supervisor_node]: directive REPLAN_FROM_CURRENT for deviation_monitor_node-0001 (TRAJECTORY_DEVIATION): trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state
+[gazebo-1] [INFO] [1796568317.353342098] [arm_group_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1796568317.353476806] [arm_group_controller]: Canceling active action goal because cancel callback received.
+[supervisor_node-16] [INFO] [1796568317.419526578] [supervisor_node]: [EXECUTING -> FAILURE_DETECTED] TRAJECTORY_DEVIATION (deviation_monitor_node-0001)
+[supervisor_node-16] [INFO] [1796568317.420787136] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state
+[supervisor_node-16] [INFO] [1796568319.471247298] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568319.628158975] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568319.686753454] [graph_planner_node]: lpastar: 10 lattice vertices -> 2 waypoints; cost 0.213 m, 0 expanded, 6.7 ms, reused=True | A*: 42 expanded, 15.7 ms
+[supervisor_node-16] [INFO] [1796568320.310691290] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568320.316083043] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568320.316166518] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568326.942858583] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568327.034177676] [supervisor_node]: [EXECUTING -> EXECUTING] place
+[gazebo-1] [INFO] [1796568327.067582116] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568327.067662970] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568331.841780861] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568331.893038180] [suction_gripper_sim]: vented, released red_cube
+[supervisor_node-16] [INFO] [1796568333.500219632] [supervisor_node]: [EXECUTING -> EXECUTING] retreat
+[gazebo-1] [INFO] [1796568333.532448375] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568333.532536802] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568338.108475223] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568338.196171071] [supervisor_node]: [EXECUTING -> PLANNING] return home
+[supervisor_node-16] [INFO] [1796568338.265055502] [supervisor_node]: [PLANNING -> EXECUTING] home
+[gazebo-1] [INFO] [1796568338.268553480] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568338.268623584] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568345.247133197] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568345.283741546] [supervisor_node]: [EXECUTING -> COMPLETED] red_cube placed at [0.08, 0.2]
+[supervisor_node-16] [INFO] [1796568345.295870480] [supervisor_node]: === task-0003 COMPLETED in 23.1 s: red_cube placed at [0.08, 0.2] (failures 1, recoveries 1, replans 1)
+[move_group-10] [ERROR] [1796568345.306635694] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568345.368603707] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568345.440135035] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568345.499739335] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568345.557235841] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568346.655265480] [supervisor_node]: [COMPLETED -> IDLE] ready
+[failure_injector-9] [INFO] [1796568349.815984748] [failure_injector]: scene restored
+[move_group-10] [ERROR] [1796568352.605901540] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568352.712250167] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568352.757960487] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568352.806699788] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568352.868108203] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568352.909527894] [supervisor_node]: === task-0004: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568352.913854335] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568353.929687547] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568353.960356959] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 4.4 ms, reused=False | A*: 22 expanded, 5.1 ms
+[supervisor_node-16] [INFO] [1796568354.734508071] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568354.743206616] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568354.743301537] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568363.294615316] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568363.424512210] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568363.428804843] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568363.429904664] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568367.752993625] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568368.642691159] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568369.738025360] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568369.746724713] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568369.747116995] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568374.223385085] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568374.284807960] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568374.449032437] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568374.670421388] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 107.6 ms, reused=False | A*: 154 expanded, 75.2 ms
+[supervisor_node-16] [INFO] [1796568375.113991000] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568375.135257395] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568375.135338807] [arm_group_controller]: Accepted new action goal
+[failure_injector-9] [WARN] [1796568376.516336983] [failure_injector]: [INJECT] pushing mycobot_280_pi::joint6_flange with 50.0 N for 1.0 s
+[recovery_manager_node-15] [WARN] [1796568376.987921639] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for deviation_monitor_node-0002 TRAJECTORY_DEVIATION (attempt 1/3, stop=True): trajectory deviation on joint6_to_joint5: stop, settle, replan from the measured state
+[supervisor_node-16] [WARN] [1796568376.991159887] [supervisor_node]: directive REPLAN_FROM_CURRENT for deviation_monitor_node-0002 (TRAJECTORY_DEVIATION): trajectory deviation on joint6_to_joint5: stop, settle, replan from the measured state
+[monitors_node-14] [WARN] [1796568376.993238807] [deviation_monitor_node]: FAILURE deviation_monitor_node-0002 TRAJECTORY_DEVIATION entity=joint6_to_joint5 mag=0.2924: tracking error TCP 8.0 cm, joint joint6_to_joint5 0.292 rad (thr 2.0 cm / 0.15 rad) at t=0.74/4.26 s
+[gazebo-1] [INFO] [1796568377.008614308] [arm_group_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1796568377.008701129] [arm_group_controller]: Canceling active action goal because cancel callback received.
+[supervisor_node-16] [INFO] [1796568377.047593263] [supervisor_node]: [EXECUTING -> FAILURE_DETECTED] TRAJECTORY_DEVIATION (deviation_monitor_node-0002)
+[supervisor_node-16] [INFO] [1796568377.048775669] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: trajectory deviation on joint6_to_joint5: stop, settle, replan from the measured state
+[supervisor_node-16] [INFO] [1796568379.136048027] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[move_group-10] [WARN] [1796568379.230465410] [moveit_robot_state.cartesian_interpolator]: The computed trajectory is too short to detect jumps in joint-space Need at least 10 steps, only got 3. Try a lower max_step.
+[supervisor_node-16] [INFO] [1796568379.337919532] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[supervisor_node-16] [INFO] [1796568379.882941833] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568379.888368052] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568379.888454524] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568385.907332318] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568385.987819124] [supervisor_node]: [EXECUTING -> EXECUTING] place
+[gazebo-1] [INFO] [1796568385.994159735] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568385.994234119] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568389.629298391] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568389.750536843] [suction_gripper_sim]: vented, released red_cube
+[supervisor_node-16] [INFO] [1796568391.288238628] [supervisor_node]: [EXECUTING -> EXECUTING] retreat
+[gazebo-1] [INFO] [1796568391.296248448] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568391.296328018] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568394.908618606] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568395.028251570] [supervisor_node]: [EXECUTING -> PLANNING] return home
+[supervisor_node-16] [INFO] [1796568395.131109795] [supervisor_node]: [PLANNING -> EXECUTING] home
+[gazebo-1] [INFO] [1796568395.141691546] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568395.142003767] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568401.960603439] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568402.006735961] [supervisor_node]: [EXECUTING -> COMPLETED] red_cube placed at [0.08, 0.2]
+[supervisor_node-16] [INFO] [1796568402.016257381] [supervisor_node]: === task-0004 COMPLETED in 22.8 s: red_cube placed at [0.08, 0.2] (failures 1, recoveries 1, replans 1)
+[move_group-10] [ERROR] [1796568402.021034956] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568402.092589589] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568402.167206314] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568402.219592757] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568402.254384656] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568403.270819038] [supervisor_node]: [COMPLETED -> IDLE] ready
+[failure_injector-9] [INFO] [1796568413.860869273] [failure_injector]: scene restored
+[move_group-10] [ERROR] [1796568416.574959310] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568416.628163507] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568416.680675175] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568416.744475551] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568416.789181575] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568416.850643041] [supervisor_node]: === task-0005: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568416.856380977] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568418.574604669] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568418.609303039] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 2.8 ms, reused=False | A*: 22 expanded, 11.2 ms
+[supervisor_node-16] [INFO] [1796568419.304893634] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568419.317611818] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568419.317703845] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568428.208196211] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568428.433795335] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568428.459590185] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568428.459692717] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568432.942793215] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568433.583609185] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568434.692764590] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568434.695322655] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568434.695401275] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568439.190736634] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568439.211362043] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568439.445551770] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568439.604172423] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 22.6 ms, reused=False | A*: 154 expanded, 83.3 ms
+[supervisor_node-16] [INFO] [1796568440.313084985] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568440.320065690] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568440.331036781] [arm_group_controller]: Accepted new action goal
+[failure_injector-9] [WARN] [1796568440.828530218] [failure_injector]: [INJECT] orange_pillar placed at (0.134, 0.024)
+[perception_node-12] [INFO] [1796568441.230508251] [perception_node]: scene: new orange_pillar
+[recovery_manager_node-15] [WARN] [1796568441.315202689] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for dynamic_obstacle_monitor_node-0001 DYNAMIC_OBSTACLE (attempt 1/4, stop=True): orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[monitors_node-14] [WARN] [1796568441.315551204] [dynamic_obstacle_monitor_node]: FAILURE dynamic_obstacle_monitor_node-0001 DYNAMIC_OBSTACLE entity=orange_pillar mag=0.0896: orange_pillar blocks the route 9.0 cm ahead (TCP distance 9.9 cm, min clearance 0.0 cm, obstacle speed 0.0 cm/s, ttc~1.8 s)
+[supervisor_node-16] [WARN] [1796568441.320579699] [supervisor_node]: directive REPLAN_FROM_CURRENT for dynamic_obstacle_monitor_node-0001 (DYNAMIC_OBSTACLE): orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[gazebo-1] [INFO] [1796568441.337396605] [arm_group_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1796568441.337495030] [arm_group_controller]: Canceling active action goal because cancel callback received.
+[supervisor_node-16] [INFO] [1796568441.390954833] [supervisor_node]: [EXECUTING -> FAILURE_DETECTED] DYNAMIC_OBSTACLE (dynamic_obstacle_monitor_node-0001)
+[supervisor_node-16] [INFO] [1796568441.392135382] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[supervisor_node-16] [INFO] [1796568441.393640153] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[move_group-10] [WARN] [1796568441.713813129] [moveit_robot_state.cartesian_interpolator]: The computed trajectory is too short to detect jumps in joint-space Need at least 10 steps, only got 3. Try a lower max_step.
+[supervisor_node-16] [INFO] [1796568441.747502542] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568442.251918682] [graph_planner_node]: lpastar: 16 lattice vertices -> 4 waypoints; cost 0.358 m, 184 expanded, 365.4 ms, reused=True | A*: 124 expanded, 83.0 ms
+[supervisor_node-16] [INFO] [1796568443.579482748] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568443.583643217] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568443.583775356] [arm_group_controller]: Accepted new action goal
+[recovery_manager_node-15] [WARN] [1796568445.013932241] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for deviation_monitor_node-0003 TRAJECTORY_DEVIATION (attempt 1/3, stop=True): trajectory deviation on joint4_to_joint3: stop, settle, replan from the measured state
+[monitors_node-14] [WARN] [1796568445.018495037] [deviation_monitor_node]: FAILURE deviation_monitor_node-0003 TRAJECTORY_DEVIATION entity=joint4_to_joint3 mag=0.1526: tracking error TCP 4.5 cm, joint joint4_to_joint3 0.153 rad (thr 2.0 cm / 0.15 rad) at t=0.58/6.82 s
+[gazebo-1] [INFO] [1796568445.029613699] [arm_group_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1796568445.029683283] [arm_group_controller]: Canceling active action goal because cancel callback received.
+[supervisor_node-16] [WARN] [1796568445.040272954] [supervisor_node]: directive REPLAN_FROM_CURRENT for deviation_monitor_node-0003 (TRAJECTORY_DEVIATION): trajectory deviation on joint4_to_joint3: stop, settle, replan from the measured state
+[supervisor_node-16] [INFO] [1796568445.055291482] [supervisor_node]: [EXECUTING -> FAILURE_DETECTED] TRAJECTORY_DEVIATION (deviation_monitor_node-0003)
+[supervisor_node-16] [INFO] [1796568445.073911964] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: trajectory deviation on joint4_to_joint3: stop, settle, replan from the measured state
+[supervisor_node-16] [INFO] [1796568447.270954925] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568447.432545754] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568447.720873145] [graph_planner_node]: lpastar: 15 lattice vertices -> 4 waypoints; cost 0.346 m, 91 expanded, 86.0 ms, reused=True | A*: 120 expanded, 88.2 ms
+[supervisor_node-16] [WARN] [1796568448.039475058] [supervisor_node]: phase transport failed: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.00 s
+[recovery_manager_node-15] [WARN] [1796568454.066668955] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for supervisor-0001 EXECUTION_ANOMALY (attempt 1/2, stop=True): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [WARN] [1796568454.071888644] [supervisor_node]: FAILURE supervisor-0001 EXECUTION_ANOMALY entity=transport mag=0.0000: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.00 s (phase transport)
+[supervisor_node-16] [WARN] [1796568454.081069801] [supervisor_node]: directive REPLAN_FROM_CURRENT for supervisor-0001 (EXECUTION_ANOMALY): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568454.082179559] [supervisor_node]: [PLANNING -> FAILURE_DETECTED] EXECUTION_ANOMALY (supervisor-0001)
+[supervisor_node-16] [INFO] [1796568454.107166456] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568455.352238764] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568455.680297800] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568455.850734032] [graph_planner_node]: lpastar: 15 lattice vertices -> 4 waypoints; cost 0.346 m, 0 expanded, 3.9 ms, reused=True | A*: 120 expanded, 91.1 ms
+[supervisor_node-16] [WARN] [1796568456.212003893] [supervisor_node]: phase transport failed: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.00 s
+[supervisor_node-16] [WARN] [1796568462.261914542] [supervisor_node]: FAILURE supervisor-0002 EXECUTION_ANOMALY entity=transport mag=0.0000: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.00 s (phase transport)
+[recovery_manager_node-15] [WARN] [1796568462.269277019] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for supervisor-0002 EXECUTION_ANOMALY (attempt 2/2, stop=True): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [WARN] [1796568462.279365147] [supervisor_node]: directive REPLAN_FROM_CURRENT for supervisor-0002 (EXECUTION_ANOMALY): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568462.316101064] [supervisor_node]: [PLANNING -> FAILURE_DETECTED] EXECUTION_ANOMALY (supervisor-0002)
+[supervisor_node-16] [INFO] [1796568462.317233896] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568463.377552476] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568463.515494220] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568463.608613642] [graph_planner_node]: lpastar: 15 lattice vertices -> 4 waypoints; cost 0.346 m, 0 expanded, 1.1 ms, reused=True | A*: 120 expanded, 55.7 ms
+[move_group-10] [ERROR] [1796568463.824900138] [moveit.ros_planning.planning_pipeline]: Computed path is not valid. Invalid states at index locations: [ 0 1 ] out of 64. Explanations follow in command line. Contacts are published on /display_contacts
+[move_group-10] [ERROR] [1796568463.830490677] [moveit.ros_planning.planning_pipeline]: Completed listing of explanations for invalid states.
+[supervisor_node-16] [WARN] [1796568463.854782571] [supervisor_node]: phase transport failed: NO_PLAN: no collision-free plan for transport red_cube
+[recovery_manager_node-15] [WARN] [1796568469.898422650] [recovery_manager_node]: DIRECTIVE SAFE_ABORT for supervisor-0003 EXECUTION_ANOMALY (attempt 3/2, stop=True): 2 recovery attempts for this failure type exhausted (limit 2)
+[supervisor_node-16] [WARN] [1796568469.906226941] [supervisor_node]: FAILURE supervisor-0003 EXECUTION_ANOMALY entity=transport mag=0.0000: PLANNING_FAILURE: no collision-free plan for transport red_cube (phase transport)
+[supervisor_node-16] [WARN] [1796568469.907824970] [supervisor_node]: directive SAFE_ABORT for supervisor-0003 (EXECUTION_ANOMALY): 2 recovery attempts for this failure type exhausted (limit 2)
+[supervisor_node-16] [INFO] [1796568469.957655758] [supervisor_node]: [PLANNING -> FAILURE_DETECTED] EXECUTION_ANOMALY (supervisor-0003)
+[supervisor_node-16] [INFO] [1796568469.988199655] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] SAFE_ABORT: 2 recovery attempts for this failure type exhausted (limit 2)
+[supervisor_node-16] [INFO] [1796568470.015524435] [supervisor_node]: [RECOVERING -> SAFE_STOP] safe stop
+[supervisor_node-16] [INFO] [1796568470.137105188] [supervisor_node]: [SAFE_STOP -> EXECUTING] home (abort)
+[gazebo-1] [INFO] [1796568470.143242613] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568470.143343006] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568476.442848529] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568476.483535813] [supervisor_node]: [EXECUTING -> ABORTED] ABORTED: 2 recovery attempts for this failure type exhausted (limit 2)
+[supervisor_node-16] [INFO] [1796568476.494913586] [supervisor_node]: === task-0005 ABORTED in 27.7 s: ABORTED: 2 recovery attempts for this failure type exhausted (limit 2) (failures 5, recoveries 0, replans 4)
+[supervisor_node-16] [INFO] [1796568477.477002031] [supervisor_node]: [ABORTED -> IDLE] ready
+[suction_gripper_sim-8] [INFO] [1796568479.617881546] [suction_gripper_sim]: vented, released red_cube
+[failure_injector-9] [INFO] [1796568480.873644657] [failure_injector]: scene restored
+[perception_node-12] [INFO] [1796568482.776387376] [perception_node]: scene: lost orange_pillar
+[perception_node-12] [INFO] [1796568505.067028725] [perception_node]: scene: dropped orange_pillar
+[move_group-10] [ERROR] [1796568543.647650742] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568543.697031597] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568543.740592463] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568543.791081075] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568543.929239022] [supervisor_node]: === task-0006: pick "red_cube" -> place at [0.08 0.2 ]
+[supervisor_node-16] [INFO] [1796568543.931020885] [supervisor_node]: [IDLE -> PERCEIVING] task start
+[supervisor_node-16] [INFO] [1796568544.854098810] [supervisor_node]: [PERCEIVING -> PLANNING] plan pre-grasp above red_cube
+[graph_planner_node-13] [INFO] [1796568544.911083592] [graph_planner_node]: lpastar: 6 lattice vertices -> 2 waypoints; cost 0.138 m, 25 expanded, 17.3 ms, reused=False | A*: 22 expanded, 6.8 ms
+[supervisor_node-16] [INFO] [1796568545.872575114] [supervisor_node]: [PLANNING -> EXECUTING] pre-grasp above red_cube
+[gazebo-1] [INFO] [1796568545.899596228] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568545.899699740] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568555.191743531] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568555.342665885] [supervisor_node]: [EXECUTING -> EXECUTING] approach red_cube
+[gazebo-1] [INFO] [1796568555.352526629] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568555.358821572] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568559.917975330] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568560.598319318] [suction_gripper_sim]: vacuum seal formed on red_cube
+[supervisor_node-16] [INFO] [1796568561.946507261] [supervisor_node]: [EXECUTING -> EXECUTING] lift
+[gazebo-1] [INFO] [1796568561.950163961] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568561.950420827] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568568.022359100] [arm_group_controller]: Goal reached, success!
+[move_group-10] [WARN] [1796568568.102088279] [moveit_planning_scene.planning_scene]: Tried to remove world object 'red_cube', but it does not exist in this scene.
+[supervisor_node-16] [INFO] [1796568568.418616543] [supervisor_node]: [EXECUTING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568568.522399119] [graph_planner_node]: lpastar: 16 lattice vertices -> 2 waypoints; cost 0.341 m, 160 expanded, 38.8 ms, reused=False | A*: 154 expanded, 50.8 ms
+[supervisor_node-16] [INFO] [1796568569.158904975] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568569.165788331] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568569.165862410] [arm_group_controller]: Accepted new action goal
+[failure_injector-9] [WARN] [1796568570.608833056] [failure_injector]: [INJECT] orange_pillar placed at (0.129, 0.041)
+[perception_node-12] [INFO] [1796568571.358194758] [perception_node]: scene: new orange_pillar
+[monitors_node-14] [WARN] [1796568571.508253717] [dynamic_obstacle_monitor_node]: FAILURE dynamic_obstacle_monitor_node-0002 DYNAMIC_OBSTACLE entity=orange_pillar mag=0.0679: orange_pillar blocks the route 6.8 cm ahead (TCP distance 7.1 cm, min clearance 0.0 cm, obstacle speed 0.0 cm/s, ttc~1.4 s)
+[recovery_manager_node-15] [WARN] [1796568571.517970150] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for dynamic_obstacle_monitor_node-0002 DYNAMIC_OBSTACLE (attempt 1/4, stop=True): orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[gazebo-1] [INFO] [1796568571.530435790] [arm_group_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1796568571.530525325] [arm_group_controller]: Canceling active action goal because cancel callback received.
+[supervisor_node-16] [WARN] [1796568571.545830013] [supervisor_node]: directive REPLAN_FROM_CURRENT for dynamic_obstacle_monitor_node-0002 (DYNAMIC_OBSTACLE): orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[supervisor_node-16] [INFO] [1796568571.595103368] [supervisor_node]: [EXECUTING -> FAILURE_DETECTED] DYNAMIC_OBSTACLE (dynamic_obstacle_monitor_node-0002)
+[supervisor_node-16] [INFO] [1796568571.602551077] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan
+[supervisor_node-16] [INFO] [1796568571.605812744] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568571.825347844] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568572.360880615] [graph_planner_node]: lpastar: 13 lattice vertices -> 4 waypoints; cost 0.306 m, 226 expanded, 403.9 ms, reused=True | A*: 69 expanded, 67.6 ms
+[supervisor_node-16] [WARN] [1796568572.649480047] [supervisor_node]: phase transport failed: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.85 s
+[supervisor_node-16] [WARN] [1796568578.747073373] [supervisor_node]: FAILURE supervisor-0004 EXECUTION_ANOMALY entity=transport mag=0.0000: UNSAFE_TRAJECTORY: transport red_cube: collision with orange_pillar/joint4 at t=0.85 s (phase transport)
+[recovery_manager_node-15] [WARN] [1796568578.751503238] [recovery_manager_node]: DIRECTIVE REPLAN_FROM_CURRENT for supervisor-0004 EXECUTION_ANOMALY (attempt 1/2, stop=True): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [WARN] [1796568578.770500919] [supervisor_node]: directive REPLAN_FROM_CURRENT for supervisor-0004 (EXECUTION_ANOMALY): UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568578.823891363] [supervisor_node]: [PLANNING -> FAILURE_DETECTED] EXECUTION_ANOMALY (supervisor-0004)
+[supervisor_node-16] [INFO] [1796568578.825004086] [supervisor_node]: [FAILURE_DETECTED -> RECOVERING] REPLAN_FROM_CURRENT: UNSAFE_TRAJECTORY: stop and replan from the current state
+[supervisor_node-16] [INFO] [1796568579.863176263] [supervisor_node]: [RECOVERING -> REPLANNING] replan from the measured state
+[supervisor_node-16] [INFO] [1796568580.283365900] [supervisor_node]: [REPLANNING -> PLANNING] plan transport red_cube
+[graph_planner_node-13] [INFO] [1796568580.375049784] [graph_planner_node]: lpastar: 13 lattice vertices -> 4 waypoints; cost 0.306 m, 0 expanded, 7.7 ms, reused=True | A*: 69 expanded, 33.9 ms
+[supervisor_node-16] [INFO] [1796568581.450716123] [supervisor_node]: [PLANNING -> EXECUTING] transport red_cube
+[gazebo-1] [INFO] [1796568581.457350953] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568581.457459011] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568600.576898949] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568600.852221883] [supervisor_node]: [EXECUTING -> EXECUTING] re-pose for place
+[gazebo-1] [INFO] [1796568600.855719252] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568600.855801741] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568614.404464061] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568614.451739769] [supervisor_node]: [EXECUTING -> EXECUTING] place
+[gazebo-1] [INFO] [1796568614.455821699] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568614.455934372] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568618.292731169] [arm_group_controller]: Goal reached, success!
+[suction_gripper_sim-8] [INFO] [1796568618.338092402] [suction_gripper_sim]: vented, released red_cube
+[supervisor_node-16] [INFO] [1796568619.661695801] [supervisor_node]: [EXECUTING -> EXECUTING] retreat
+[gazebo-1] [INFO] [1796568619.679110280] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568619.679204847] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568623.292966431] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568623.384226170] [supervisor_node]: [EXECUTING -> PLANNING] return home
+[supervisor_node-16] [INFO] [1796568623.458040144] [supervisor_node]: [PLANNING -> EXECUTING] home
+[gazebo-1] [INFO] [1796568623.477481261] [arm_group_controller]: Received new action goal
+[gazebo-1] [INFO] [1796568623.477561365] [arm_group_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1796568630.596395430] [arm_group_controller]: Goal reached, success!
+[supervisor_node-16] [INFO] [1796568630.666215195] [supervisor_node]: [EXECUTING -> COMPLETED] red_cube placed at [0.08, 0.2]
+[supervisor_node-16] [INFO] [1796568630.669667120] [supervisor_node]: === task-0006 COMPLETED in 38.2 s: red_cube placed at [0.08, 0.2] (failures 2, recoveries 1, replans 2)
+[move_group-10] [ERROR] [1796568630.671500759] [moveit_robot_state.robot_state]: Attached body 'red_cube' not found
+[move_group-10] [ERROR] [1796568630.708073541] [moveit_robot_state.robot_state]: Attached body 'blue_cube' not found
+[move_group-10] [ERROR] [1796568630.746978973] [moveit_robot_state.robot_state]: Attached body 'green_cylinder' not found
+[move_group-10] [ERROR] [1796568630.792256773] [moveit_robot_state.robot_state]: Attached body 'yellow_block' not found
+[move_group-10] [ERROR] [1796568630.828665018] [moveit_robot_state.robot_state]: Attached body 'purple_plate' not found
+[supervisor_node-16] [INFO] [1796568631.825440258] [supervisor_node]: [COMPLETED -> IDLE] ready
+[gazebo-1] [INFO] [1796568636.229583724] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[gazebo-1] [INFO] [1796568636.229898131] [controller_manager]: Shutdown request received....
+[gazebo-1] [INFO] [1796568636.230194707] [controller_manager]: Shutting down all controllers in the controller manager.
+[gazebo-1] [INFO] [1796568636.230308914] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796568636.230422069] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796568636.230512970] [controller_manager]: Deactivating controller 'arm_group_controller'
+[gazebo-1] [INFO] [1796568636.230565801] [controller_manager]: Shutting down controller 'arm_group_controller'
+[gazebo-1] [INFO] [1796568636.230619550] [resource_manager]: 'deactivate' hardware 'GazeboSystem' 
+[gazebo-1] [INFO] [1796568636.230663315] [resource_manager]: Successful 'deactivate' of hardware 'GazeboSystem'
+[gazebo-1] [INFO] [1796568636.230671446] [resource_manager]: 'shutdown' hardware 'GazeboSystem' 
+[gazebo-1] [INFO] [1796568636.230676114] [resource_manager]: Successful 'shutdown' of hardware 'GazeboSystem'
+[gazebo-1] [INFO] [1796568636.230680711] [controller_manager]: Shutting down the controller manager.
+[parameter_bridge-4] [INFO] [1796568636.240654869] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1796568636.259613120] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[clock_throttle-2] [INFO] [1796568636.345480039] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[clock_throttle-2] [INFO] [1796568636.369669667] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 4570]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 4572]
+[move_group-10] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[move_group-10]          at line 127 in ./src/class_loader.cpp
+[INFO] [clock_throttle-2]: process has finished cleanly [pid 4568]
+[move_group-10] Stack trace (most recent call last):
+[move_group-10] #16   Object "", at 0xffffffffffffffff, in 
+[move_group-10] #15   Object "/opt/ros/humble/lib/moveit_ros_move_group/move_group", at 0x5e956bbd8704, in 
+[move_group-10] #14   Object "/usr/lib/x86_64-linux-gnu/libc.so.6", at 0x763145629e3f, in __libc_start_main
+[move_group-10] #13   Object "/usr/lib/x86_64-linux-gnu/libc.so.6", at 0x763145629d8f, in 
+[move_group-10] #12   Object "/opt/ros/humble/lib/moveit_ros_move_group/move_group", at 0x5e956bbd763b, in 
+[move_group-10] #11   Object "/opt/ros/humble/lib/moveit_ros_move_group/move_group", at 0x5e956bbd96e9, in 
+[move_group-10] #10   Object "/opt/ros/humble/lib/libmoveit_cpp.so.2.5.10", at 0x76314624f836, in moveit_cpp::MoveItCpp::~MoveItCpp()
+[move_group-10] #9    Object "/opt/ros/humble/lib/libmoveit_cpp.so.2.5.10", at 0x76314624db99, in 
+[move_group-10] #8    Object "/opt/ros/humble/lib/libmoveit_trajectory_execution_manager.so.2.5.10", at 0x76314558d3a5, in trajectory_execution_manager::TrajectoryExecutionManager::~TrajectoryExecutionManager()
+[move_group-10] #7    Object "/opt/ros/humble/lib/libmoveit_trajectory_execution_manager.so.2.5.10", at 0x7631455a02c9, in 
+[move_group-10] #6    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145eafdfc, in rclcpp::Node::~Node()
+[move_group-10] #5    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145eafd9e, in rclcpp::Node::~Node()
+[move_group-10] #4    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145e8a239, in 
+[move_group-10] #3    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145eb9399, in 
+[move_group-10] #2    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145eb92e0, in rclcpp::node_interfaces::NodeBase::~NodeBase()
+[move_group-10] #1    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145e8a239, in 
+[move_group-10] #0    Object "/opt/ros/humble/lib/librclcpp.so", at 0x763145e8f171, in rclcpp::CallbackGroup::~CallbackGroup()
+[move_group-10] Segmentation fault (Address not mapped to object [0x763124719798])
+[perception_node-12] Traceback (most recent call last):
+[perception_node-12]   File "/root/failure_aware_ws/install/failure_aware_perception/lib/failure_aware_perception/perception_node", line 33, in <module>
+[perception_node-12]     sys.exit(load_entry_point('failure-aware-perception', 'console_scripts', 'perception_node')())
+[perception_node-12]   File "/root/failure_aware_ws/build/failure_aware_perception/failure_aware_perception/perception_node.py", line 197, in main
+[perception_node-12]     rclpy.spin(n)
+[perception_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[perception_node-12]     executor.spin_once()
+[perception_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[perception_node-12]     self._spin_once_impl(timeout_sec)
+[perception_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[perception_node-12]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[perception_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[perception_node-12]     return next(self._cb_iter)
+[perception_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[perception_node-12]     raise ExternalShutdownException()
+[perception_node-12] rclpy.executors.ExternalShutdownException
+[vision_detector_node-11] Traceback (most recent call last):
+[vision_detector_node-11]   File "/root/failure_aware_ws/install/failure_aware_perception/lib/failure_aware_perception/vision_detector_node", line 33, in <module>
+[vision_detector_node-11]     sys.exit(load_entry_point('failure-aware-perception', 'console_scripts', 'vision_detector_node')())
+[vision_detector_node-11]   File "/root/failure_aware_ws/build/failure_aware_perception/failure_aware_perception/vision_detector_node.py", line 129, in main
+[vision_detector_node-11]     rclpy.spin(n)
+[vision_detector_node-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[vision_detector_node-11]     executor.spin_once()
+[vision_detector_node-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[vision_detector_node-11]     self._spin_once_impl(timeout_sec)
+[vision_detector_node-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[vision_detector_node-11]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[vision_detector_node-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[vision_detector_node-11]     return next(self._cb_iter)
+[vision_detector_node-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[vision_detector_node-11]     raise ExternalShutdownException()
+[vision_detector_node-11] rclpy.executors.ExternalShutdownException
+[INFO] [failure_injector-9]: process has finished cleanly [pid 4718]
+[recovery_manager_node-15] Traceback (most recent call last):
+[recovery_manager_node-15]   File "/root/failure_aware_ws/install/failure_aware_recovery/lib/failure_aware_recovery/recovery_manager_node", line 33, in <module>
+[recovery_manager_node-15]     sys.exit(load_entry_point('failure-aware-recovery', 'console_scripts', 'recovery_manager_node')())
+[recovery_manager_node-15]   File "/root/failure_aware_ws/build/failure_aware_recovery/failure_aware_recovery/recovery_manager_node.py", line 102, in main
+[recovery_manager_node-15]     rclpy.spin(n)
+[recovery_manager_node-15]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[recovery_manager_node-15]     executor.spin_once()
+[recovery_manager_node-15]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[recovery_manager_node-15]     self._spin_once_impl(timeout_sec)
+[recovery_manager_node-15]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[recovery_manager_node-15]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[recovery_manager_node-15]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[recovery_manager_node-15]     return next(self._cb_iter)
+[recovery_manager_node-15]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[recovery_manager_node-15]     raise ExternalShutdownException()
+[recovery_manager_node-15] rclpy.executors.ExternalShutdownException
+[INFO] [suction_gripper_sim-8]: process has finished cleanly [pid 4716]
+[INFO] [graph_planner_node-13]: process has finished cleanly [pid 4754]
+[INFO] [monitors_node-14]: process has finished cleanly [pid 4756]
+[INFO] [supervisor_node-16]: process has finished cleanly [pid 4760]
+[ERROR] [perception_node-12]: process has died [pid 4752, exit code 1, cmd '/root/failure_aware_ws/install/failure_aware_perception/lib/failure_aware_perception/perception_node --ros-args --params-file /tmp/launch_params_u7qf2ubo'].
+[ERROR] [vision_detector_node-11]: process has died [pid 4750, exit code 1, cmd '/root/failure_aware_ws/install/failure_aware_perception/lib/failure_aware_perception/vision_detector_node --ros-args --params-file /tmp/launch_params_mdx_65nl'].
+[ERROR] [recovery_manager_node-15]: process has died [pid 4758, exit code 1, cmd '/root/failure_aware_ws/install/failure_aware_recovery/lib/failure_aware_recovery/recovery_manager_node --ros-args --params-file /tmp/launch_params_nf37g2ck'].
+[INFO] [gazebo-1]: process has finished cleanly [pid 4566]
+[ERROR] [move_group-10]: process has died [pid 4748, exit code -11, cmd '/opt/ros/humble/lib/moveit_ros_move_group/move_group --ros-args --log-level warn --ros-args --params-file /tmp/launch_params_hkwga4a6 --params-file /tmp/launch_params_5l9lx2tv --params-file /tmp/launch_params_v9glywx_ --params-file /tmp/launch_params_ngrjlcar --params-file /tmp/launch_params_ghs2as4_ --params-file /tmp/launch_params_vkdamznm --params-file /tmp/launch_params_auxh9yv0'].

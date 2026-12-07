@@ -1,0 +1,22 @@
+# Action definition for High-Level Manipulation Execution with Autonomous Recovery
+string target_id
+geometry_msgs/Pose target_pose     # optional pose hint for the target (ignored if perceived)
+bool retry_allowed
+uint32 max_retries
+# --- appended (v1.1) ---
+geometry_msgs/Pose place_pose      # destination (world frame); zero pose -> default tray
+string planner_algorithm           # "lpastar" (default) | "astar"
+---
+bool success
+uint32 total_replans
+uint8 final_state
+string message
+# --- appended (v1.1) ---
+float64 total_time_s
+float64 path_length_m
+uint32 failures_detected
+uint32 recoveries_succeeded
+---
+uint8 current_state
+float64 execution_progress
+string status_detail

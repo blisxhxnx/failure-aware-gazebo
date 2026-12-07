@@ -1,0 +1,247 @@
+{
+ "scenario": "dynamic_obstacle",
+ "n": 3,
+ "run": 0,
+ "description": "pillar placed on the active transport route -> stop, LPA* replan around it",
+ "inject": "orange_pillar placed at (0.134, 0.024)",
+ "pass": false,
+ "verdict": "success=False in_tray=False detected=True recovered=False",
+ "task_success": false,
+ "message": "ABORTED: no recovery directive for failure in phase place (NO_PLAN: OMPL failed for re-pose for place)",
+ "final_state": "ABORTED",
+ "exec_time_s": 23.6,
+ "task_time_s": 23.06,
+ "inject_at_s": 10.9,
+ "detection_latency_s": 0.26,
+ "recovery_time_s": null,
+ "failures": 0,
+ "recoveries": 0,
+ "replans": 0,
+ "path_length_m": 0.551,
+ "event_types": "DYNAMIC_OBSTACLE|TRAJECTORY_DEVIATION|EXECUTION_ANOMALY",
+ "actions": "",
+ "target_final_xyz": [
+  0.116,
+  -0.061,
+  0.942
+ ],
+ "in_tray": false,
+ "failure_events": [
+  {
+   "id": "dynamic_obstacle_monitor_node-0001",
+   "type": "DYNAMIC_OBSTACLE",
+   "source": "dynamic_obstacle_monitor_node",
+   "severity": 2,
+   "entity": "orange_pillar",
+   "description": "orange_pillar blocks the route 8.9 cm ahead (TCP distance 9.7 cm, min clearance 0.0 cm, obstacle speed 0.0 cm/s, ttc~1.8 s)",
+   "t": 79.71,
+   "t_condition": 79.71
+  },
+  {
+   "id": "deviation_monitor_node-0002",
+   "type": "TRAJECTORY_DEVIATION",
+   "source": "deviation_monitor_node",
+   "severity": 2,
+   "entity": "joint2_to_joint1",
+   "description": "tracking error TCP 3.3 cm, joint joint2_to_joint1 0.237 rad (thr 2.0 cm / 0.15 rad) at t=1.72/4.26 s",
+   "t": 81.05,
+   "t_condition": 80.91
+  },
+  {
+   "id": "supervisor-0001",
+   "type": "EXECUTION_ANOMALY",
+   "source": "supervisor",
+   "severity": 2,
+   "entity": "place",
+   "description": "PLANNING_FAILURE: OMPL failed for re-pose for place (phase place)",
+   "t": 86.59,
+   "t_condition": 86.59
+  }
+ ],
+ "directives": [],
+ "reports": [],
+ "supervisor_log": [
+  {
+   "t": 68.69,
+   "log": "task_start",
+   "state": "IDLE",
+   "phase": "",
+   "task": "task-0003",
+   "target": "red_cube",
+   "place": [
+    0.08,
+    0.2
+   ]
+  },
+  {
+   "t": 68.71,
+   "log": "state",
+   "state": "PERCEIVING",
+   "phase": "",
+   "frm": "IDLE",
+   "to": "PERCEIVING",
+   "note": "task start"
+  },
+  {
+   "t": 69.23,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "frm": "PERCEIVING",
+   "to": "PLANNING",
+   "note": "plan pre-grasp above red_cube"
+  },
+  {
+   "t": 69.25,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.1376,
+   "length": 0.12,
+   "expanded": 25,
+   "ms": 5.17,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 22,
+   "astar_ms": 19.61,
+   "astar_cost": 0.1376,
+   "msg": "lpastar: 6 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 69.53,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "pre_grasp",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "pre-grasp above red_cube"
+  },
+  {
+   "t": 73.55,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "approach",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "approach red_cube"
+  },
+  {
+   "t": 76.11,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "grasp",
+   "on": true,
+   "msg": "pump on"
+  },
+  {
+   "t": 76.65,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "lift",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "lift"
+  },
+  {
+   "t": 78.85,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 78.97,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.3414,
+   "length": 0.3143,
+   "expanded": 160,
+   "ms": 72.81,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 154,
+   "astar_ms": 47.89,
+   "astar_cost": 0.3414,
+   "msg": "lpastar: 16 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 79.21,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 83.65,
+   "log": "place_repose",
+   "state": "EXECUTING",
+   "phase": "place",
+   "detail": "Cartesian path for place only 0 %"
+  },
+  {
+   "t": 83.71,
+   "log": "phase_failed",
+   "state": "EXECUTING",
+   "phase": "place",
+   "kind": "NO_PLAN",
+   "detail": "OMPL failed for re-pose for place"
+  },
+  {
+   "t": 89.33,
+   "log": "state",
+   "state": "SAFE_STOP",
+   "phase": "place",
+   "frm": "EXECUTING",
+   "to": "SAFE_STOP",
+   "note": "safe stop"
+  },
+  {
+   "t": 89.37,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "place",
+   "frm": "SAFE_STOP",
+   "to": "EXECUTING",
+   "note": "home (abort)"
+  },
+  {
+   "t": 91.63,
+   "log": "state",
+   "state": "ABORTED",
+   "phase": "place",
+   "frm": "EXECUTING",
+   "to": "ABORTED",
+   "note": "ABORTED: no recovery directive for failure in phase place (NO_PLAN: OMPL failed for re-pose for place)"
+  },
+  {
+   "t": 91.63,
+   "log": "task_end",
+   "state": "ABORTED",
+   "phase": "place",
+   "success": false,
+   "message": "ABORTED: no recovery directive for failure in phase place (NO_PLAN: OMPL failed for re-pose for place)",
+   "time_s": 23.06,
+   "failures": 0,
+   "recoveries": 0,
+   "replans": 0
+  },
+  {
+   "t": 92.13,
+   "log": "state",
+   "state": "IDLE",
+   "phase": "place",
+   "frm": "ABORTED",
+   "to": "IDLE",
+   "note": "ready"
+  }
+ ]
+}

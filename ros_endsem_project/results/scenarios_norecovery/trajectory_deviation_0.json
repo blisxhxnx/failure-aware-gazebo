@@ -1,0 +1,238 @@
+{
+ "scenario": "trajectory_deviation",
+ "n": 2,
+ "run": 0,
+ "description": "forearm pushed during transport -> deviation -> stop, replan from current",
+ "inject": "pushing mycobot_280_pi::joint6_flange with 50.0 N for 1.0 s",
+ "pass": false,
+ "verdict": "success=True in_tray=True detected=True recovered=False",
+ "task_success": true,
+ "message": "red_cube placed at [0.08, 0.2]",
+ "final_state": "COMPLETED",
+ "exec_time_s": 22.92,
+ "task_time_s": 22.22,
+ "inject_at_s": 11.56,
+ "detection_latency_s": 0.22,
+ "recovery_time_s": null,
+ "failures": 0,
+ "recoveries": 0,
+ "replans": 0,
+ "path_length_m": 0.654,
+ "event_types": "TRAJECTORY_DEVIATION",
+ "actions": "",
+ "target_final_xyz": [
+  0.078,
+  0.2,
+  0.769
+ ],
+ "in_tray": true,
+ "failure_events": [
+  {
+   "id": "deviation_monitor_node-0001",
+   "type": "TRAJECTORY_DEVIATION",
+   "source": "deviation_monitor_node",
+   "severity": 2,
+   "entity": "joint2_to_joint1",
+   "description": "tracking error TCP 4.5 cm, joint joint2_to_joint1 0.280 rad (thr 2.0 cm / 0.15 rad) at t=1.12/4.26 s",
+   "t": 50.81,
+   "t_condition": 50.71
+  }
+ ],
+ "directives": [],
+ "reports": [],
+ "supervisor_log": [
+  {
+   "t": 39.146,
+   "log": "task_start",
+   "state": "IDLE",
+   "phase": "",
+   "task": "task-0002",
+   "target": "red_cube",
+   "place": [
+    0.08,
+    0.2
+   ]
+  },
+  {
+   "t": 39.146,
+   "log": "state",
+   "state": "PERCEIVING",
+   "phase": "",
+   "frm": "IDLE",
+   "to": "PERCEIVING",
+   "note": "task start"
+  },
+  {
+   "t": 39.686,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "frm": "PERCEIVING",
+   "to": "PLANNING",
+   "note": "plan pre-grasp above red_cube"
+  },
+  {
+   "t": 39.726,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.1376,
+   "length": 0.1198,
+   "expanded": 25,
+   "ms": 14.46,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 22,
+   "astar_ms": 3.53,
+   "astar_cost": 0.1376,
+   "msg": "lpastar: 6 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 40.066,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "pre_grasp",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "pre-grasp above red_cube"
+  },
+  {
+   "t": 44.066,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "approach",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "approach red_cube"
+  },
+  {
+   "t": 46.566,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "grasp",
+   "on": true,
+   "msg": "pump on"
+  },
+  {
+   "t": 47.07,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "lift",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "lift"
+  },
+  {
+   "t": 49.23,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 49.31,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.3414,
+   "length": 0.314,
+   "expanded": 160,
+   "ms": 41.82,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 154,
+   "astar_ms": 35.74,
+   "astar_cost": 0.3414,
+   "msg": "lpastar: 16 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 49.57,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 53.91,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "place",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "place"
+  },
+  {
+   "t": 55.67,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "release",
+   "on": false,
+   "msg": "pump off"
+  },
+  {
+   "t": 56.29,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "retreat",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "retreat"
+  },
+  {
+   "t": 58.05,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "return home"
+  },
+  {
+   "t": 58.11,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "home",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "home"
+  },
+  {
+   "t": 61.25,
+   "log": "state",
+   "state": "COMPLETED",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "COMPLETED",
+   "note": "red_cube placed at [0.08, 0.2]"
+  },
+  {
+   "t": 61.25,
+   "log": "task_end",
+   "state": "COMPLETED",
+   "phase": "home",
+   "success": true,
+   "message": "red_cube placed at [0.08, 0.2]",
+   "time_s": 22.22,
+   "failures": 0,
+   "recoveries": 0,
+   "replans": 0
+  },
+  {
+   "t": 61.93,
+   "log": "state",
+   "state": "IDLE",
+   "phase": "home",
+   "frm": "COMPLETED",
+   "to": "IDLE",
+   "note": "ready"
+  }
+ ]
+}

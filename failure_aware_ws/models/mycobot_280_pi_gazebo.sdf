@@ -1,0 +1,364 @@
+<sdf version='1.9'>
+  <model name='firefighter'>
+    <link name='g_base'>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.20000000000000001</mass>
+        <inertia>
+          <ixx>0.00020000000000000001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00020000000000000001</iyy>
+          <iyz>0</iyz>
+          <izz>0.00020000000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='g_base_collision'>
+        <pose>0 0 -0.03 0 0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/G_base.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='g_base_fixed_joint_lump__joint1_collision_1'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint1_pi.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='g_base_visual'>
+        <pose>0 0 -0.03 0 0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/G_base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='g_base_fixed_joint_lump__joint1_visual_1'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint1_pi.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint2_to_joint1' type='revolute'>
+      <pose relative_to='g_base'>0 0 0.13956 0 0 0</pose>
+      <parent>g_base</parent>
+      <child>joint2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.9321000000000002</lower>
+          <upper>2.9321000000000002</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint2'>
+      <pose relative_to='joint2_to_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint2_collision'>
+        <pose>0 0 -0.06096 0 0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint2.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint2_visual'>
+        <pose>0 0 -0.06096 0 0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint2.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint3_to_joint2' type='revolute'>
+      <pose relative_to='joint2'>0 0 -0.001 3.141592653589793 1.570792653605768 1.570792653591518</pose>
+      <parent>joint2</parent>
+      <child>joint3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.4434</lower>
+          <upper>2.4434</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint3'>
+      <pose relative_to='joint3_to_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint3_collision'>
+        <pose>0 0 0.03256 0 -1.570796326794897 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint3.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint3_visual'>
+        <pose>0 0 0.03256 0 -1.570796326794897 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint3.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint4_to_joint3' type='revolute'>
+      <pose relative_to='joint3'>-0.1104 0 0 0 0 0</pose>
+      <parent>joint3</parent>
+      <child>joint4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.6179000000000001</lower>
+          <upper>2.6179000000000001</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint4'>
+      <pose relative_to='joint4_to_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint4_collision'>
+        <pose>0 0 0.03056 0 -1.570796326794897 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint4.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint4_visual'>
+        <pose>0 0 0.03056 0 -1.570796326794897 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint4.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint5_to_joint4' type='revolute'>
+      <pose relative_to='joint4'>-0.096 0 0.06462 0 0 -1.5708</pose>
+      <parent>joint4</parent>
+      <child>joint5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.6179000000000001</lower>
+          <upper>2.6179000000000001</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint5'>
+      <pose relative_to='joint5_to_joint4'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint5_collision'>
+        <pose>0 -0.001 -0.0345 0 -1.570796326794897 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint5.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint5_visual'>
+        <pose>0 -0.001 -0.0345 0 -1.570796326794897 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint5.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint6_to_joint5' type='revolute'>
+      <pose relative_to='joint5'>0 -0.07318 -0.001 -1.570792653576406 -1.570792653605768 3.141592653589793</pose>
+      <parent>joint5</parent>
+      <child>joint6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.7052</lower>
+          <upper>2.7925</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint6'>
+      <pose relative_to='joint6_to_joint5'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint6_collision'>
+        <pose>0 0 -0.038 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint6.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint6_visual'>
+        <pose>0 0 -0.038 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint6.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='joint6output_to_joint6' type='revolute'>
+      <pose relative_to='joint6'>0 0.0456 0 -1.5708 0 0</pose>
+      <parent>joint6</parent>
+      <child>joint6_flange</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.1415899999999999</lower>
+          <upper>3.1415899999999999</upper>
+          <effort>1000</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='joint6_flange'>
+      <pose relative_to='joint6output_to_joint6'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='joint6_flange_collision'>
+        <pose>0 0 -0.012 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint7.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='joint6_flange_visual'>
+        <pose>0 0 -0.012 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>/home/vboxuser/failure_aware_ws/src/mycobot_ros2/mycobot_description/urdf/mycobot_280_pi/joint7.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <frame name='g_base_to_joint1' attached_to='g_base'>
+      <pose>0 0 0 0 -0 0</pose>
+    </frame>
+    <frame name='joint1' attached_to='g_base_to_joint1'/>
+  </model>
+</sdf>

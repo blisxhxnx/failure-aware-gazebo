@@ -1,0 +1,16 @@
+planner_configs:
+  RRTConnectkConfigDefault:
+    type: geometric::RRTConnect
+    range: 0.0
+  RRTstarkConfigDefault:
+    type: geometric::RRTstar
+    range: 0.0
+    goal_bias: 0.05
+    delay_collision_checking: 1
+  PRMstarkConfigDefault:
+    type: geometric::PRMstar
+arm_group:
+  default_planner_config: RRTConnectkConfigDefault
+  planner_configs: [RRTConnectkConfigDefault, RRTstarkConfigDefault, PRMstarkConfigDefault]
+  projection_evaluator: joints(joint2_to_joint1,joint3_to_joint2)
+  longest_valid_segment_fraction: 0.005

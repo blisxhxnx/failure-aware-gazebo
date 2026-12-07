@@ -1,0 +1,488 @@
+{
+ "scenario": "dynamic_obstacle",
+ "n": 3,
+ "run": 1,
+ "description": "pillar placed on the active transport route -> stop, LPA* replan around it",
+ "inject": "orange_pillar placed at (0.130, 0.039)",
+ "pass": true,
+ "verdict": "success=True in_tray=True detected=True recovered=True",
+ "task_success": true,
+ "message": "red_cube placed at [0.08, 0.2]",
+ "final_state": "COMPLETED",
+ "exec_time_s": 25.82,
+ "task_time_s": 25.12,
+ "inject_at_s": 10.64,
+ "detection_latency_s": 0.4,
+ "recovery_time_s": 6.74,
+ "failures": 2,
+ "recoveries": 2,
+ "replans": 2,
+ "path_length_m": 1.367,
+ "event_types": "DYNAMIC_OBSTACLE|TRAJECTORY_DEVIATION",
+ "actions": "REPLAN_FROM_CURRENT|REPLAN_FROM_CURRENT",
+ "target_final_xyz": [
+  0.078,
+  0.2,
+  0.769
+ ],
+ "in_tray": true,
+ "failure_events": [
+  {
+   "id": "dynamic_obstacle_monitor_node-0002",
+   "type": "DYNAMIC_OBSTACLE",
+   "source": "dynamic_obstacle_monitor_node",
+   "severity": 2,
+   "entity": "orange_pillar",
+   "description": "orange_pillar blocks the route 6.9 cm ahead (TCP distance 7.1 cm, min clearance 0.0 cm, obstacle speed 0.0 cm/s, ttc~1.4 s)",
+   "t": 46.214,
+   "t_condition": 46.214
+  },
+  {
+   "id": "deviation_monitor_node-0001",
+   "type": "TRAJECTORY_DEVIATION",
+   "source": "deviation_monitor_node",
+   "severity": 2,
+   "entity": "joint2_to_joint1",
+   "description": "tracking error TCP 4.1 cm, joint joint2_to_joint1 0.162 rad (thr 2.0 cm / 0.15 rad) at t=1.08/3.10 s",
+   "t": 48.034,
+   "t_condition": 47.854
+  }
+ ],
+ "directives": [
+  {
+   "event": "dynamic_obstacle_monitor_node-0002",
+   "action": "REPLAN_FROM_CURRENT",
+   "attempt": 1,
+   "reason": "orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan",
+   "t": 46.214
+  },
+  {
+   "event": "deviation_monitor_node-0001",
+   "action": "REPLAN_FROM_CURRENT",
+   "attempt": 1,
+   "reason": "trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state",
+   "t": 48.054
+  }
+ ],
+ "reports": [
+  {
+   "event": "dynamic_obstacle_monitor_node-0002",
+   "status": 1,
+   "t": 46.234
+  },
+  {
+   "event": "deviation_monitor_node-0001",
+   "status": 1,
+   "t": 48.074
+  },
+  {
+   "event": "dynamic_obstacle_monitor_node-0002",
+   "status": 2,
+   "t": 52.954
+  },
+  {
+   "event": "deviation_monitor_node-0001",
+   "status": 2,
+   "t": 52.954
+  }
+ ],
+ "supervisor_log": [
+  {
+   "t": 35.294,
+   "log": "task_start",
+   "state": "IDLE",
+   "phase": "",
+   "task": "task-0002",
+   "target": "red_cube",
+   "place": [
+    0.08,
+    0.2
+   ]
+  },
+  {
+   "t": 35.314,
+   "log": "state",
+   "state": "PERCEIVING",
+   "phase": "",
+   "frm": "IDLE",
+   "to": "PERCEIVING",
+   "note": "task start"
+  },
+  {
+   "t": 35.694,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "frm": "PERCEIVING",
+   "to": "PLANNING",
+   "note": "plan pre-grasp above red_cube"
+  },
+  {
+   "t": 35.754,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "pre_grasp",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.1376,
+   "length": 0.1199,
+   "expanded": 25,
+   "ms": 16.03,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 22,
+   "astar_ms": 3.22,
+   "astar_cost": 0.1376,
+   "msg": "lpastar: 6 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 36.034,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "pre_grasp",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "pre-grasp above red_cube"
+  },
+  {
+   "t": 40.034,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "approach",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "approach red_cube"
+  },
+  {
+   "t": 42.214,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "grasp",
+   "on": true,
+   "msg": "pump on"
+  },
+  {
+   "t": 42.714,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "lift",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "lift"
+  },
+  {
+   "t": 44.854,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 44.934,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.3414,
+   "length": 0.3143,
+   "expanded": 160,
+   "ms": 73.09,
+   "reused": false,
+   "updated": 0,
+   "astar_expanded": 154,
+   "astar_ms": 58.48,
+   "astar_cost": 0.3414,
+   "msg": "lpastar: 16 lattice vertices -> 2 waypoints"
+  },
+  {
+   "t": 45.174,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 46.234,
+   "log": "directive",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "event": "dynamic_obstacle_monitor_node-0002",
+   "failure": "DYNAMIC_OBSTACLE",
+   "action": "REPLAN_FROM_CURRENT",
+   "attempt": 1,
+   "stop": true,
+   "reason": "orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan"
+  },
+  {
+   "t": 46.234,
+   "log": "interrupted",
+   "state": "EXECUTING",
+   "phase": "transport"
+  },
+  {
+   "t": 46.254,
+   "log": "state",
+   "state": "FAILURE_DETECTED",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "FAILURE_DETECTED",
+   "note": "DYNAMIC_OBSTACLE (dynamic_obstacle_monitor_node-0002)"
+  },
+  {
+   "t": 46.254,
+   "log": "state",
+   "state": "RECOVERING",
+   "phase": "transport",
+   "frm": "FAILURE_DETECTED",
+   "to": "RECOVERING",
+   "note": "REPLAN_FROM_CURRENT: orange_pillar blocks the route: stop, update obstacle map, incremental LPA* replan"
+  },
+  {
+   "t": 46.254,
+   "log": "recovery",
+   "state": "RECOVERING",
+   "phase": "transport",
+   "action": "REPLAN_FROM_CURRENT",
+   "events": [
+    "dynamic_obstacle_monitor_node-0002"
+   ]
+  },
+  {
+   "t": 46.254,
+   "log": "state",
+   "state": "REPLANNING",
+   "phase": "transport",
+   "frm": "RECOVERING",
+   "to": "REPLANNING",
+   "note": "replan from the measured state"
+  },
+  {
+   "t": 46.274,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "REPLANNING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 46.494,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.3063,
+   "length": 0.3139,
+   "expanded": 226,
+   "ms": 517.47,
+   "reused": true,
+   "updated": 441,
+   "astar_expanded": 69,
+   "astar_ms": 57.94,
+   "astar_cost": 0.3063,
+   "msg": "lpastar: 13 lattice vertices -> 4 waypoints"
+  },
+  {
+   "t": 46.834,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 48.054,
+   "log": "directive",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "event": "deviation_monitor_node-0001",
+   "failure": "TRAJECTORY_DEVIATION",
+   "action": "REPLAN_FROM_CURRENT",
+   "attempt": 1,
+   "stop": true,
+   "reason": "trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state"
+  },
+  {
+   "t": 48.074,
+   "log": "interrupted",
+   "state": "EXECUTING",
+   "phase": "transport"
+  },
+  {
+   "t": 48.074,
+   "log": "state",
+   "state": "FAILURE_DETECTED",
+   "phase": "transport",
+   "frm": "EXECUTING",
+   "to": "FAILURE_DETECTED",
+   "note": "TRAJECTORY_DEVIATION (deviation_monitor_node-0001)"
+  },
+  {
+   "t": 48.074,
+   "log": "state",
+   "state": "RECOVERING",
+   "phase": "transport",
+   "frm": "FAILURE_DETECTED",
+   "to": "RECOVERING",
+   "note": "REPLAN_FROM_CURRENT: trajectory deviation on joint2_to_joint1: stop, settle, replan from the measured state"
+  },
+  {
+   "t": 48.074,
+   "log": "recovery",
+   "state": "RECOVERING",
+   "phase": "transport",
+   "action": "REPLAN_FROM_CURRENT",
+   "events": [
+    "deviation_monitor_node-0001"
+   ]
+  },
+  {
+   "t": 49.074,
+   "log": "state",
+   "state": "REPLANNING",
+   "phase": "transport",
+   "frm": "RECOVERING",
+   "to": "REPLANNING",
+   "note": "replan from the measured state"
+  },
+  {
+   "t": 49.214,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "transport",
+   "frm": "REPLANNING",
+   "to": "PLANNING",
+   "note": "plan transport red_cube"
+  },
+  {
+   "t": 49.274,
+   "log": "graph_plan",
+   "state": "PLANNING",
+   "phase": "transport",
+   "ok": true,
+   "algo": "lpastar",
+   "cost": 0.278,
+   "length": 0.2655,
+   "expanded": 0,
+   "ms": 7.42,
+   "reused": true,
+   "updated": 0,
+   "astar_expanded": 26,
+   "astar_ms": 17.47,
+   "astar_cost": 0.278,
+   "msg": "lpastar: 12 lattice vertices -> 3 waypoints"
+  },
+  {
+   "t": 49.294,
+   "log": "cartesian_fallback",
+   "state": "PLANNING",
+   "phase": "transport",
+   "what": "transport red_cube",
+   "fraction": 0.1
+  },
+  {
+   "t": 49.694,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "transport red_cube"
+  },
+  {
+   "t": 52.954,
+   "log": "recovered",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "event": "dynamic_obstacle_monitor_node-0002"
+  },
+  {
+   "t": 52.954,
+   "log": "recovered",
+   "state": "EXECUTING",
+   "phase": "transport",
+   "event": "deviation_monitor_node-0001"
+  },
+  {
+   "t": 52.974,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "place",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "place"
+  },
+  {
+   "t": 54.774,
+   "log": "suction",
+   "state": "EXECUTING",
+   "phase": "release",
+   "on": false,
+   "msg": "pump off"
+  },
+  {
+   "t": 55.414,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "retreat",
+   "frm": "EXECUTING",
+   "to": "EXECUTING",
+   "note": "retreat"
+  },
+  {
+   "t": 57.174,
+   "log": "state",
+   "state": "PLANNING",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "PLANNING",
+   "note": "return home"
+  },
+  {
+   "t": 57.194,
+   "log": "state",
+   "state": "EXECUTING",
+   "phase": "home",
+   "frm": "PLANNING",
+   "to": "EXECUTING",
+   "note": "home"
+  },
+  {
+   "t": 60.314,
+   "log": "state",
+   "state": "COMPLETED",
+   "phase": "home",
+   "frm": "EXECUTING",
+   "to": "COMPLETED",
+   "note": "red_cube placed at [0.08, 0.2]"
+  },
+  {
+   "t": 60.314,
+   "log": "task_end",
+   "state": "COMPLETED",
+   "phase": "home",
+   "success": true,
+   "message": "red_cube placed at [0.08, 0.2]",
+   "time_s": 25.12,
+   "failures": 2,
+   "recoveries": 2,
+   "replans": 2
+  },
+  {
+   "t": 60.974,
+   "log": "state",
+   "state": "IDLE",
+   "phase": "home",
+   "frm": "COMPLETED",
+   "to": "IDLE",
+   "note": "ready"
+  }
+ ]
+}

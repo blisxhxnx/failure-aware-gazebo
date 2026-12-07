@@ -1,0 +1,13 @@
+[PASS] joint_states published by the adapter [0.0, 0.35, -1.25, -0.65, 0.0, 0.0]
+[PASS] adapter starts with motors DISABLED {'backend': 'mock', 'connected': True, 'enabled': False, 'estop': False, 'executing': False, 'pump': False, 'feedback_age_s': 0.0}
+[PASS] MoveIt plans in the hardware configuration 18 points
+[PASS] trajectory rejected while disabled rejected
+[PASS] explicit arming (/hardware/enable true) motors enabled
+[PASS] MoveIt trajectory executed by the adapter ok, final error 0.0091 rad
+[PASS] out-of-limit trajectory refused error -1
+[PASS] suction service (vendor pump pins) 
+[PASS] e-stop aborts running motion error_code -4, joint1 moved 0.24 of 1.0 rad
+[PASS] goals rejected while e-stop latched rejected
+[PASS] re-enable refused while e-stop latched e-stop latched: publish /emergency_stop false first
+[PASS] e-stop cleared + re-armed 
+12/12 checks passed

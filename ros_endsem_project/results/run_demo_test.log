@@ -1,0 +1,14 @@
+[1;36m[run_demo][0m checking dependencies
+[1;36m[run_demo][0m validating robot description
+[1;36m[run_demo][0m URDF OK: 16 child links, root link 'world'
+[1;36m[run_demo][0m starting simulation (headless=true rviz=false) -- logs in /root/.ros/failure_aware_logs/20261206_201039_normal
+ready after 21 s
+[1;36m[run_demo][0m system ready
+[1;36m[run_demo][0m running scenario 'normal' x1
+[INFO] [1796568075.702638779] [scenario_runner]: ===== scenario 1 normal run 0: detect, grasp and place the red cube with no injected failure
+[INFO] [1796568132.088974126] [scenario_runner]: ===== normal run 0: PASS -- success=True in_tray=True detected=True recovered=True unexpected_events=[]
+=== scenario summary ===
+1 normal                 run 0: PASS  success=True in_tray=True detected=True recovered=True unexpected_events=[]  time 22.82 s  detect None s  recovery None s
+[1;36m[run_demo][0m results: /root/.ros/failure_aware_logs/20261206_201039_normal/results/scenarios.csv
+[1;36m[run_demo][0m shutting down
+run_demo exit code: 0
